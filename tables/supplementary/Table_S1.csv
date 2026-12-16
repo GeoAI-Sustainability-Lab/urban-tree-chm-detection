@@ -1,26 +1,16 @@
-City,Publisher,Licence,Height field
-Tokyo,"Bureau of Construction, Tokyo Metropolitan Government (Tokyo open data catalogue)",CC BY,Value
-Taichung,"Construction Bureau, Taichung City Government (Taichung City open data platform)","Open Government Data License, version 1.0",Value
-Taipei,"Taipei City Government (Data.Taipei, street-tree data)","Open Government Data License, version 1.0",Value
-Hong Kong,"Architectural Services Department, Agriculture, Fisheries and Conservation Department and Drainage Services Department, Government of the Hong Kong SAR (CSDI)",data.gov.hk terms of use,Value
-London Camden,London Borough of Camden (Camden Open Data),Open Government Licence v3,Value
-Barcelona,"Ajuntament de Barcelona (arbrat-viari, arbrat-zona; version before 2021 archived by Mapcolabora)",CC BY 4.0,Class midpoint
-Paris,Ville de Paris (opendata.paris.fr),ODbL,Value
-Edinburgh,City of Edinburgh Council,Open Government Licence v3.0,Class midpoint
-Berlin,"Senatsverwaltung für Mobilität, Verkehr, Klimaschutz und Umwelt (Geoportal Berlin)",dl-de/zero-2-0,Value
-Bordeaux,Bordeaux Métropole (opendata.bordeaux-metropole.fr),Licence Ouverte (Etalab),Value
-Bologna,Comune di Bologna (Open Data Bologna),CC BY 4.0,Class midpoint
-Milan,Comune di Milano (dati.comune.milano.it),CC BY,Value
-Vienna,"Stadt Wien (data.gv.at, Baumkataster)",CC BY 4.0,Class midpoint
-Dublin,"Dublin City Council (Smart Dublin, data.gov.ie)",CC BY 4.0,Class midpoint
-Lyon,Métropole de Lyon (data.grandlyon.com),Licence Ouverte / Open Licence 2.0,Value
-Amsterdam,"Gemeente Amsterdam (DSO-API, dataset bomen)",Public (marked openbaar in the DSO-API),Class midpoint
-Los Angeles County,County of Los Angeles Department of Public Works,"eGIS Hub terms of use, not an open licence",Value
-Vancouver,"City of Vancouver (opendata.vancouver.ca, Public trees)",Open Government Licence – Vancouver,Class midpoint
-Buenos Aires,Gobierno de la Ciudad de Buenos Aires (Buenos Aires Data),CC BY 2.5 AR,Value
-Bogotá,Jardín Botánico de Bogotá (Datos Abiertos Bogotá),CC BY 4.0,Value
-São Paulo,"Prefeitura de São Paulo (GeoSampa, SVMA SISGAU)",CC BY-SA 4.0,Value
-Christchurch,Christchurch City Council,CC BY 4.0,Value
-Wellington,Wellington City Council,CC BY 3.0 NZ,Value
-Adelaide,City of Adelaide (data.sa.gov.au),CC BY,Value
-Sydney,City of Sydney,CC BY 4.0,Value
+Item,Rule or parameter
+Analysis population,"Coordinates within the 0.1st–99.9th percentiles of longitude and latitude. Height classes include their upper bound, the lowest from 1 m; the subsets ≥8 m and ≥12 m include 8 m and 12 m."
+Barcelona,"Archived 2020 inventory; street trees are identifiers absent from the 2026 green-space and park inventories (arbrat-zona, arbrat-parcs), matched tree by tree to the official inventories of the first quarter of 2020 (note of Table S2)."
+CHM tiles and rule,v1 and v2 tiles by level-9 and level-10 quadkeys; the single pixel was also recorded. Fixed 5 m ground width: linear interpolation between adjacent odd pixel widths. Stricter rule: window maximum also at least half of the inventory height.
+10 m product,"Lang et al. (2023), 2020; pixel enclosing each tree or midpoint; no height value or below 3 m counts as not canopy, against CHM v2 window maxima ≥3 m."
+Street-level images,Random order with a fixed seed; camera 4–20 m from the tree; capture within 3 years of the CHM acquisition (Los Angeles County: of the ALS survey of June 2016); computed pose; position inside the frame. Marks from the ground to 4 m and 2 m to either side. Taipei strata from the building flags of Overture Maps release 2026-09-23.1.
+"Trunks in 360° panoramas, Taipei","Panoramas taken after 2022 within 4–20 m; trunk bearing lines from Grounding DINO (Liu et al., 2024) and SAM 2.1 (Ravi et al., 2025); poses corrected within 3 m and 3°; confirmed where the lines of at least two panoramas meet within 1.5 m of the inventoried position (each line within 0.6 m, bearings at least 8° apart)."
+Crown diameter,"Joined by identifier and checked with independent code; valid 0–40 m; tree-level values of the 14 cities other than Milan from the inventories downloaded again on 19 November 2026. Classes include their upper bound. Isotonic fits interpolated linearly, left-censored where the smallest crowns reach the share. Class interpolation at midpoints of 1, 3, 5, 7, 9 and 12 m, with 14 m for the class above 14 m (20 m as a sensitivity analysis). Palms from scientific and common names."
+Buildings,"Footprints of at least 20 m2. Missing heights: floors times 3.2 m, else the median of at least three buildings within 150 m, else (or beyond 250 m from trees) the city-wide median; 2–300 m. Eq. (2): building distance 1–60 m, aspect ratio 0–10; Eq. (3): building distance 0–200 m."
+Acquisition-month groups,"Reference: the largest leaf-on group. Also re-estimated within 1,000 m and 250 m, with at least 200 trees on each side."
+Pooled leaf-habit models,"Clusters: 250 m grid cells. The second model adds the interaction of city and deciduous. With group fixed effects, groups of fewer than 300 trees were merged by city and season, and groups still below 50 trees or without variation were excluded. Within-group odds ratios: groups with at least 300 deciduous and 300 evergreen trees, without flags or palms, with log height as a covariate. VIF (Dormann et al., 2013), main effects only."
+Phenology,"Groups of at least 3,000 trees; the densest 3 km square; Sentinel-2 L2A NDVI within 8 m of the trees, from scenes with at least 60% valid vegetation or bare-soil pixels; monthly climatology from the 75th percentile, 2019–2022; r and A by Eqs. (S1) and (S2) (White et al., 1997). Ordinary least squares of the logit undetected rate of trees ≥8 m on A(1 − r), solar elevation, flag share, aspect ratio and acquisition year, clustered by city."
+Taxa,"Cultivar names, authorities, subspecies, varieties and common names in parentheses removed; spelling variants and synonyms merged (e.g., Platanus × acerifolia into P. × hispanica); common names assigned to a species or genus only where the sources agree. Eq. (5): strata with fewer than 20 trees of other taxa take the level above. Rankings: at least 1,000 trees; cities with at least 200 trees."
+Attribution,"Gradient boosting (Friedman, 2001) with six groups: tree itself (log height, DBH, leaf habit, the 30 most common species), age (acquisition minus planting year), density (trees within 15 m and 50 m, distance to the nearest tree), buildings (both flags, aspect ratio, log building distance, mean height within 30 m), terrain (elevation, slope and solar incidence from the Copernicus 30 m DEM (European Space Agency, 2022)) and acquisition (leaf-off, month, solar elevation). DBH and age where coverage is at least 80%. At most 150,000 trees per city; five-fold AUC; SHAP with TreeExplainer (Lundberg et al., 2020); group permutation on a held-out 20% sample."
+Image cases,"Excluded from the windows: deciduous trees imaged leaf-off and flagged trees (Lyon, Los Angeles County), and palms, flags and other images (Tokyo, February 2020 image). In Lyon all trees were planted before the acquisition year, also for the city-wide rates. At least 6 trees per group (5 in Los Angeles County and Taipei), at most 45 trees; ties to the window with more trees."
+Cross-city transfer and local sampling,"At most 150,000 trees per city. The crown function was also compared with the mean rate of the other cities and with the height function. Errors were averaged over the 40 draws of each city before the median and maximum, and compared with the binomial standard error. Inverse-probability weights with probabilities of at least 0.05. Strata and 1 km cells evaluated with samples of 200 trees."

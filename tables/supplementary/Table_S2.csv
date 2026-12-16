@@ -1,26 +1,26 @@
-City,Köppen–Geiger class,Scope,Trees,Main acquisition month,Window (m),v1 detection,v2 detection,v2 ≥12 m,"Midpoints, v1","Midpoints, v2"
-Tokyo,Cfa,Street trees,"226,191",2020-02,4.8,10.3%,24.4%,49.4%,1.8%,5.7%
-Taichung,Cwa,Street trees,"14,960",2019-04,5.4,51.8%,64.6%,80.7%,–,–
-Taipei,Cfa,Street trees,"88,629",2018-03,5.4,56.3%,70.1%,85.3%,13.2%,17.4%
-Hong Kong,Cwa,All trees,"135,715",2018-10,5.5,86.3%,93.1%,96.6%,52.4%,64.1%
-London Camden,Cfb,Street trees,"11,621",2019-09,3.7,46.1%,58.6%,92.0%,15.6%,27.4%
-Barcelona,Csa,Street trees,"158,738",2020-02,4.5,27.5%,60.4%,73.2%,13.9%,41.8%
-Paris,Cfb,Street trees,"109,241",2019-09,3.9,64.1%,81.3%,95.0%,5.9%,12.6%
-Edinburgh,Cfb,All trees,"49,799",2019-06,3.3,77.6%,86.2%,95.5%,29.6%,32.8%
-Berlin,Dfb,Street trees,"364,343",2018-04,3.6,63.9%,81.5%,94.3%,26.3%,29.2%
-Bordeaux,Cfb,Street trees,"23,781",2019-02,4.2,31.5%,45.1%,83.1%,10.5%,21.7%
-Bologna,Cfa,Street trees,"86,910",2020-02,4.3,55.8%,70.1%,89.3%,19.9%,31.5%
-Milan,Cfa,Street trees,"161,222",2019-10,4.2,47.4%,60.2%,88.1%,12.7%,14.7%
-Vienna,Dfb,Street trees,"97,948",2019-09,4.0,50.4%,68.0%,94.1%,8.3%,14.2%
-Dublin,Cfb,Street trees,"11,024",2019-03,3.6,56.9%,67.1%,82.8%,16.7%,20.2%
-Lyon,Cfa,Street trees,"87,641",2019-09,4.2,43.3%,59.0%,95.7%,16.3%,18.8%
-Amsterdam,Cfb,Street trees,"256,036",2019-09,3.6,62.4%,73.5%,92.1%,24.0%,31.9%
-Los Angeles County,Csa,Street trees,"161,480",2020-03,4.9,48.3%,66.2%,83.6%,13.0%,19.7%
-Vancouver,Csb,Street trees,"182,116",2020-04,3.9,56.1%,72.1%,93.6%,27.4%,28.4%
-Buenos Aires,Cfa,Street trees,"349,258",2019-08,4.9,27.3%,60.8%,68.8%,18.0%,29.9%
-Bogotá,Cfb,Street trees,"650,604",2016-01,6.0,32.4%,48.0%,83.1%,3.7%,8.8%
-São Paulo,Cfa,Street trees,"7,301",2019-09,5.5,51.7%,72.6%,83.8%,20.8%,33.6%
-Christchurch,Cfb,Street trees,"72,588",2019-11,4.3,25.0%,42.3%,86.9%,14.8%,18.3%
-Wellington,Cfb,Street trees,"10,441",2019-11,4.5,41.4%,56.6%,93.0%,10.2%,12.6%
-Adelaide,BSk,Street trees,"5,765",2020-08,4.9,40.8%,44.1%,54.3%,–,–
-Sydney,Cfa,Street trees,"35,303",2019-08,5.0,38.3%,57.2%,70.3%,13.5%,21.1%
+City,Publisher,Licence,Height field
+Tokyo,"Bureau of Construction, Tokyo Metropolitan Government (Tokyo open data catalogue)",CC BY,Value
+Taichung,"Construction Bureau, Taichung City Government (Taichung City open data platform)","Open Government Data License, version 1.0",Value
+Taipei,"Taipei City Government (Data.Taipei, street-tree data)","Open Government Data License, version 1.0",Value
+Hong Kong,"Architectural Services Department, Agriculture, Fisheries and Conservation Department and Drainage Services Department, Government of the Hong Kong SAR (CSDI)",data.gov.hk terms of use,Value
+London Camden,London Borough of Camden (Camden Open Data),Open Government Licence v3,Value
+Barcelona,"Ajuntament de Barcelona (arbrat-viari, arbrat-zona; version before 2021 archived by Mapcolabora)",CC BY 4.0,Class midpoint
+Paris,Ville de Paris (opendata.paris.fr),ODbL,Value
+Edinburgh,City of Edinburgh Council,Open Government Licence v3.0,Class midpoint
+Berlin,"Senatsverwaltung für Mobilität, Verkehr, Klimaschutz und Umwelt (Geoportal Berlin)",dl-de/zero-2-0,Value
+Bordeaux,Bordeaux Métropole (opendata.bordeaux-metropole.fr),Licence Ouverte (Etalab),Value
+Bologna,Comune di Bologna (Open Data Bologna),CC BY 4.0,Class midpoint
+Milan,Comune di Milano (dati.comune.milano.it),CC BY,Value
+Vienna,"Stadt Wien (data.gv.at, Baumkataster)",CC BY 4.0,Class midpoint
+Dublin,"Dublin City Council (Smart Dublin, data.gov.ie)",CC BY 4.0,Class midpoint
+Lyon,Métropole de Lyon (data.grandlyon.com),Licence Ouverte / Open Licence 2.0,Value
+Amsterdam,"Gemeente Amsterdam (DSO-API, dataset bomen)",Public (marked openbaar in the DSO-API),Class midpoint
+Los Angeles County,County of Los Angeles Department of Public Works,"eGIS Hub terms of use, not an open licence",Value
+Vancouver,"City of Vancouver (opendata.vancouver.ca, Public trees)",Open Government Licence – Vancouver,Class midpoint
+Buenos Aires,Gobierno de la Ciudad de Buenos Aires (Buenos Aires Data),CC BY 2.5 AR,Value
+Bogotá,Jardín Botánico de Bogotá (Datos Abiertos Bogotá),CC BY 4.0,Value
+São Paulo,"Prefeitura de São Paulo (GeoSampa, SVMA SISGAU)",CC BY-SA 4.0,Value
+Christchurch,Christchurch City Council,CC BY 4.0,Value
+Wellington,Wellington City Council,CC BY 3.0 NZ,Value
+Adelaide,City of Adelaide (data.sa.gov.au),CC BY,Value
+Sydney,City of Sydney,CC BY 4.0,Value

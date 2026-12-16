@@ -1,15 +1,10 @@
-Check,Procedure,Result
-City detection rate,Recomputed for 25 cities from the raw tables with SQL in DuckDB,"Largest difference from the main result, 0"
-Sun-side odds ratio in Taipei,Recomputed with an independently written Newton logistic regression and cluster-robust covariance,"3.7737, equal to the main result to the fourth decimal place"
-CHM v2 sampled values,Re-read from the public tiles for 300 trees each in Dublin and Taipei,All identical to the stored values
-5-pixel window maximum,"Re-read for the 100,000 sampled trees of Section 2.3",All identical to the stored values
-Detection threshold set to 3 m,Spearman rank correlation of city detection rates with the main result,0.99
-Single pixel instead of the window,Spearman rank correlation of city detection rates with the main result,0.97
-Collinearity of Eq. (3),Largest covariate VIF in each of the 25 cities,"Median 2.06; highest for the aspect ratio in Taichung, 3.39"
-Collinearity of the pooled leaf-habit model,"300,000 trees","VIF 1.05 to 2.00, highest for the aspect ratio"
-Interaction of leaf-off acquisition and deciduous trees,City fixed effects (25 cities),1.27 (1.19–1.36)
-,Interaction of city and the deciduous indicator added,1.03 (0.90–1.18)
-,"Fixed effects of the acquisition-month group in place of city fixed effects (83 groups, 20 of them leaf-off)",1.21 (1.08–1.36); 1.23 (1.10–1.38) without palms
-,"As above, only the 5 cities imaged in both seasons",1.20 (1.07–1.34); 1.03 to 1.39 when one city is left out in turn
-,"As above, estimated separately in the 5 cities","Buenos Aires 1.71 (1.53–1.91), Vancouver 1.54 (1.01–2.36), Milan 1.19 (0.85–1.66), Tokyo 0.87 (0.72–1.06), Los Angeles County 0.79 (0.65–0.96)"
-Population of Barcelona,"Repeated with the 148,609 trees of the municipal street-tree inventory alone (full population 158,738 trees); other cities unchanged",Detection rate of Barcelona from 60.4% to 59.8%; pooled detection rate from 62.4% to 62.3%; median relative error of the recovered count of trees ≥8 m from 8.8% to 9.9%; the city median detection rate and the numbers of cities for each hypothesis are unchanged
+Site,ALS data (licence),Acquisition period,Trees,"Confirmed, 6 m","Confirmed, 10 m","v1, confirmed","v2, confirmed","v1, unconfirmed","v2, unconfirmed",r
+Wellington,LINZ 1 m DSM and DEM (CC BY 4.0),2019-03-20– 2020-03-14,"10,441",95.4%,98.0%,43.4%,59.3%,1.9%,1.7%,0.67
+Christchurch,LINZ 1 m DSM and DEM (CC BY 4.0),2018-07-20– 2019-03-01,"71,854",86.2%,90.1%,28.2%,48.3%,2.8%,2.0%,0.71
+London Camden 2017–2018,Environment Agency 1 m first-return DSM and DTM (OGL),2017-12-07– 2018-01-24,"11,621",91.4%,98.1%,49.7%,63.3%,7.5%,9.4%,0.61
+London Camden 2020,Environment Agency 1 m first-return DSM and DTM (OGL),2020-12-12,"10,961",79.3%,93.9%,50.5%,63.9%,32.3%,41.1%,0.40
+Amsterdam,AHN4 0.5 m DSM and DTM (CC0 1.0),2020-04-04– 2020-04-06,"255,946",96.3%,98.0%,64.4%,75.6%,9.4%,17.3%,0.71
+Paris,IGN LiDAR HD 0.5 m height above ground (Licence Ouverte 2.0),2023-03-01– 2023-03-03,"109,241",96.7%,99.0%,65.8%,83.2%,15.5%,26.2%,0.54
+Lyon,IGN LiDAR HD 0.5 m height above ground (Licence Ouverte 2.0),2021-04-14– 2023-02-10,"87,641",93.4%,96.1%,46.0%,62.8%,4.8%,5.6%,0.80
+Bordeaux,IGN LiDAR HD 0.5 m height above ground (Licence Ouverte 2.0),2023-07-20– 2023-09-15,"23,781",93.4%,95.4%,33.5%,47.8%,3.1%,6.7%,0.76
+Los Angeles County,USGS 3DEP 2 m height above ground (public domain),2016,"25,189",92.7%,95.1%,61.5%,80.0%,46.3%,58.5%,0.32
