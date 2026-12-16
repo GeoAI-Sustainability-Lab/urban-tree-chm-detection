@@ -10,7 +10,7 @@ terms of the sources from which the values were derived.
 | `data/als/tiles/`, `data/als/acquisitions.json` | Tile URLs, sizes, SHA-256 digests and acquisition metadata | CC BY 4.0 |
 | `data/streetview/` | Mapillary image keys, capture dates, blinded codes, strata and labels (no images) | CC BY-SA 4.0 |
 | `data/crown/`, `register/`, `expected/` | Per-city and aggregate values, the register of verified results and the figure values | CC BY 4.0 |
-| `tables/` | Derived tables (Data S1, Tables D1–D9; supplementary Tables S1–S6) | CC BY 4.0 |
+| `tables/` | Derived tables (Data S1, Tables D1–D9; supplementary Tables S1–S7) | CC BY 4.0 |
 | `analysis/`, `src/`, `scripts/`, `tests/` | Code | MIT License (`LICENSE`) |
 
 The tree-level ALS tables are released under ODbL because they combine values derived from two ODbL sources, the

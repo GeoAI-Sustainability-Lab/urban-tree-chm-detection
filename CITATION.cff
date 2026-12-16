@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this code or data, please cite the Zenodo record of this repository."
 title: "urban-tree-chm-detection: tree-level benchmark of global 1 m canopy height maps from vision foundation models in 25 cities"
-version: 1.0.0
+version: 1.0.1
 date-released: 2026-12-16
 license: MIT
 doi: "10.5281/zenodo.25282423"

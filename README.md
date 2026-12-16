@@ -96,7 +96,7 @@ data/als/tiles/          ALS tiles used (URL, size, SHA-256, acquisition metadat
 data/streetview/         image keys, blinded codes, strata and labels of the street-level check
 data/crown/              per-city crown-diameter detection function parameters
 register/                register of verified results and the values behind every figure
-tables/                  derived tables (Data S1, Tables D1-D9; supplementary Tables S1-S6) as CSV
+tables/                  derived tables (Data S1, Tables D1-D9; supplementary Tables S1-S7) as CSV
 src/urbantreechm/        detection rule, background adjustment, detection function, ALS check, calibration
 scripts/                 verification and reproduction entry points
 expected/                frozen numerical contract
@@ -113,7 +113,8 @@ Field definitions are in [`docs/data_dictionary.md`](docs/data_dictionary.md), s
 
 ## Versions
 
-v1.0.0 is the first public release. See [`CHANGELOG.md`](CHANGELOG.md).
+v1.0.0 is the first public release; v1.0.1 re-selects the Lyon window of the crown-size image case and follows the revised
+supplementary tables (S1–S7). See [`CHANGELOG.md`](CHANGELOG.md).
 
 ## Funding
 
