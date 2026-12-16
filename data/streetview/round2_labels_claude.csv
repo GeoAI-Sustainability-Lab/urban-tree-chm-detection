@@ -1,0 +1,96 @@
+code,label,reason
+S1N8,U,window on a concrete wall or pillar and blurred
+J6P2,P,thin trunk in the median hedge just behind the circle between the dashed lines
+Q4E9,U,left half of the window outside the frame and circle on the road with all cyan markers on the road
+Z9T2,U,circle below the frame and the window shows the stone wall with crowns from above the wall only
+J9Q4,U,camera on an expressway and the window lands on the barrier and road
+L0E3,U,circle drawn on the shop awning above the ground (rule A)
+W8U6,U,all markers drawn along the horizon above the ground (rule A) and wet lens
+F1U6,N,base hidden by a parked car but the window above it shows only the shop front; the large trunk stands just outside the left dashed line
+L7Z0,U,circle at the lower frame edge in a dark scene so the window cannot be judged
+H4X3,P,trunk inside the window near the left dashed line at the kerb
+C6F7,P,large trunk in the grass strip right beside the circle
+F3Z8,N,window shows sidewalk with bicycles and a lamp post in front of glass; the real tree stands right of the right dashed line
+G0B3,U,circle and window drawn in the sky (rule A)
+Q7L1,P,trunk visible above the scooter riders inside the window behind the circle
+G3W2,P,large trunk in the planter beside the circle
+E2L1,P,plane tree trunk inside the window left of the bar
+X5D7,U,window occluded by a taxi and the circle below the frame
+X7C9,U,circle in the traffic lane and the cyan markers run across the road beside both visible tree rows (rule 3)
+J8K6,P,trunk behind the scooters at the right dashed line (rule C)
+U8N8,U,roadside inside the window is in deep shadow
+S8Q3,P,trunk visible above the parked car inside the window
+C1T2,N,parked car hides the base but the window above shows only the facade; the nearest trunk stands right of the right dashed line
+W6X7,U,circle hidden by a taxi and no trunk clearly visible above it
+G1K0,U,camera on an elevated expressway and the window lands on the sound barrier
+B9Y2,N,circle on the road with the ground visible; the nearest trunk stands outside the left dashed line and the small tree inside is about 6 m behind
+Z1R1,P,thin trunk behind the parked car inside the window
+E2A0,U,circle below the frame at 5 m and a neighbour marker drawn in the sky so the registration is not reliable; the trees in view stand far behind
+M0W4,U,window behind a parked car shows only the dense hillside foliage and no trunk can be made out
+X7B8,N,planting strip inside the window is visible with no tree; the large trunk stands right of the right dashed line
+C2J0,U,camera on an elevated road and the window lands on the parapet
+U8T3,N,window shows parked scooters and the shop front; the large trunk stands about a metre right of the right dashed line
+E2R3,P,palm trunk in the median just behind the circle inside the window
+Z0A4,N,garden wall and driveway visible inside the window with no tree (motion blur but readable)
+E6E1,U,circle at the median tip with a hedge hiding any trunk and only crowns above; neighbour markers sit on the road
+E3K8,U,window holds a pole and climbing plants with no clear trunk and a neighbour marker drawn up in the canopy
+F5D0,P,trunk in the median strip right behind the circle
+P2Y2,U,window lands on the roadside concrete wall of a grade-separated road so the recorded position beyond it cannot be seen
+W9T7,N,sidewalk with railing and buildings inside the window and no tree
+J0W8,U,night image and the circle is drawn up in a lit crown above the road (rule A)
+Y2N1,P,large trunk on the right dashed line (rule C) and a second slender trunk inside the window
+E2X7,N,arcade floor and shop shutter visible inside the window with no tree
+A6F2,P,thin trunk of the planter tree on the left dashed line (rule C)
+A1E2,U,night image and the circle falls on the car's own hood below the road so the recorded position is not reliable
+Q7V9,P,trunk inside the window right behind the bar with shrubs at its base
+X9U0,P,trunk rising from the grass patch at the circle
+X0S0,P,trunk on the left dashed line (rule C)
+X7C8,U,night image with a lamp post and hedge in the window; only branches visible and no trunk base can be located
+J3C6,N,low median hedge inside the window with no tree and the space above is clear
+B3G0,P,trunk with a small planter at the kerb a little behind the circle inside the window (rule B)
+N8A5,U,circle and neighbour markers drawn up among the palm crowns in the sky (rule A)
+B3B1,P,parked car hides the base but a trunk shows above the car roof inside the window near the left dashed line
+J0V0,N,road with a parking bay and the shop front inside the window; a person and a truck stand in it but no tree
+S5D5,P,oak crowns rise from the roadside slope inside the window right behind the circle
+U9B0,P,ginkgo trunk behind the hedge left of the bar inside the window
+A5Q4,U,window covered by a dark blurred object in front of the lens
+P7D8,U,heavy motion blur and the circle lies inside a dense bush; no trunk can be told apart from shrub
+V2M2,N,camera in an arcade and the window shows the arcade floor and corridor with no tree
+Y8D9,P,slender trunk in the planter on the right dashed line (rule C)
+Q0F8,P,trunk visible above the blue car left of the bar inside the window
+F4J8,P,large trunk along the bar at the image edge; the circle falls just below the frame
+E6M1,P,leaning trunk rises right of the bar inside the window; the circle falls just below the frame
+R7J1,N,grass verge and footway inside the window with no tree; the garden tree stands behind the wall well behind the circle
+Z3Q1,P,trunk on the verge right behind the circle
+D7D4,U,backlit dark scene where parked scooters hide the base and only dark crowns show above
+T1R3,U,circle and all neighbour markers drawn along the horizon above the ground (rule A)
+D2G5,U,night image with the tilted window on a lit shop facade
+P1V6,N,window behind the railing holds a utility pole and a parked van; the nearest trunk stands just left of the left dashed line
+W6Z9,P,two trunks rise from the grass median inside the window next to the bar
+V2B6,P,trunk on the sidewalk just left of the bar with the bus covering the right half of the window
+V2K9,U,dashcam on an elevated expressway and the window lands on the road deck
+S6U1,U,a car hides the circle and only branches of trees standing far behind show above it
+G9Z8,N,lit night scene with road and parked scooters in the window; the trunk stands right of the right dashed line
+H2H9,P,slender trunk rising from the sidewalk planting right of the bar inside the window
+L9D9,U,circle in the traffic lane with the neighbour markers on the road beside the tree row (rule 3)
+F2T5,U,window covered by a double-decker bus
+A9H6,P,parked car hides the base but a trunk rises above the car roof inside the window
+U1U4,N,circle in the traffic lane with hedge and cars in the window; the ginkgo trunk stands just left of the left dashed line
+D1V2,U,circle and all neighbour markers drawn in mid-air across the trunks (rule A)
+Y5V3,U,circle in the traffic lane with neighbour markers scattered on the road beside the median tree row (rule 3)
+N9N0,U,circle and nearby neighbour markers on the open road in front of the tree row on the left (rule 3)
+N5V7,N,traffic lane with road markings inside the window and no tree; the large tree stands far behind across the junction
+R7C8,U,window lands on the sound barrier wall beside the road under the viaduct
+R9X9,U,circle and neighbour markers on the roadway several metres in front of the sidewalk where the trees stand (rule 3)
+S8B7,P,parked truck hides the base but a trunk rises along the bar above the truck inside the window
+Y4D7,P,a tree crown descends to the planting strip behind the railing at the bar inside the window
+G0U7,P,dark scene but a slender trunk with a neighbour marker at its base stands on the left dashed line (rule C) under a dense canopy; a rider hides the circle
+X4P7,P,slender trunk rises along the bar from the kerb with a second tree inside the window
+J2W3,U,window covered by a flatbed truck loaded with steel beams
+W8R1,N,circle in the traffic lane with the road visible; the sidewalk trees stand right of the right dashed line and the median palms left of the left one
+W6G7,P,trunk leans up from behind the parked white car inside the window
+Y0T4,N,circle in the road at a junction with the asphalt visible; the plaza trees stand well over 5 m behind on the raised planter
+W6R6,U,camera on an elevated expressway and the window lands on the sound barrier
+D6B0,U,window covered by a parked pickup and the upper half of the image is blank
+S5T1,U,circle at the lower frame edge and the neighbour markers lie on the centre line beside the roadside tree row (rule 3)
+U9M0,P,pepper tree trunk stands at the circle on the kerb
