@@ -1,0 +1,26 @@
+City,Publisher,Licence,Height field
+Tokyo,"Bureau of Construction, Tokyo Metropolitan Government (Tokyo open data catalogue)",CC BY,Value
+Taichung,"Construction Bureau, Taichung City Government (Taichung City open data platform)","Open Government Data License, version 1.0",Value
+Taipei,"Taipei City Government (Data.Taipei, street-tree data)","Open Government Data License, version 1.0",Value
+Hong Kong,"Architectural Services Department, Agriculture, Fisheries and Conservation Department and Drainage Services Department, Government of the Hong Kong SAR (CSDI)",data.gov.hk terms of use,Value
+London Camden,London Borough of Camden (Camden Open Data),Open Government Licence v3,Value
+Barcelona,"Ajuntament de Barcelona (arbrat-viari, arbrat-zona; version before 2021 archived by Mapcolabora)",CC BY 4.0,Class midpoint
+Paris,Ville de Paris (opendata.paris.fr),ODbL,Value
+Edinburgh,City of Edinburgh Council,Open Government Licence v3.0,Class midpoint
+Berlin,"Senatsverwaltung für Mobilität, Verkehr, Klimaschutz und Umwelt (Geoportal Berlin)",dl-de/zero-2-0,Value
+Bordeaux,Bordeaux Métropole (opendata.bordeaux-metropole.fr),Licence Ouverte (Etalab),Value
+Bologna,Comune di Bologna (Open Data Bologna),CC BY 4.0,Class midpoint
+Milan,Comune di Milano (dati.comune.milano.it),CC BY,Value
+Vienna,"Stadt Wien (data.gv.at, Baumkataster)",CC BY 4.0,Class midpoint
+Dublin,"Dublin City Council (Smart Dublin, data.gov.ie)",CC BY 4.0,Class midpoint
+Lyon,Métropole de Lyon (data.grandlyon.com),Licence Ouverte / Open Licence 2.0,Value
+Amsterdam,"Gemeente Amsterdam (DSO-API, dataset bomen)",Public (marked openbaar in the DSO-API),Class midpoint
+Los Angeles County,County of Los Angeles Department of Public Works,"eGIS Hub terms of use, not an open licence",Value
+Vancouver,"City of Vancouver (opendata.vancouver.ca, Public trees)",Open Government Licence – Vancouver,Class midpoint
+Buenos Aires,Gobierno de la Ciudad de Buenos Aires (Buenos Aires Data),CC BY 2.5 AR,Value
+Bogotá,Jardín Botánico de Bogotá (Datos Abiertos Bogotá),CC BY 4.0,Value
+São Paulo,"Prefeitura de São Paulo (GeoSampa, SVMA SISGAU)",CC BY-SA 4.0,Value
+Christchurch,Christchurch City Council,CC BY 4.0,Value
+Wellington,Wellington City Council,CC BY 3.0 NZ,Value
+Adelaide,City of Adelaide (data.sa.gov.au),CC BY,Value
+Sydney,City of Sydney,CC BY 4.0,Value
