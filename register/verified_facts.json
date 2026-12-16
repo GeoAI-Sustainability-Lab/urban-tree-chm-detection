@@ -90100,11 +90100,11 @@
    "value": {
     "a": {
      "city": "lyon",
-     "n_candidates": 1408,
+     "n_candidates": 183,
      "ref": {
-      "crown4-8": 0.6620550458715596,
-      "crown<4": 0.26301361424259223,
-      "crown>=8": 0.9403878381613598
+      "crown4-8": 0.6754451655849559,
+      "crown<4": 0.31816696084199514,
+      "crown>=8": 0.935982460948205
      },
      "need": {
       "crown<4": 6,
@@ -90113,106 +90113,110 @@
      },
      "top": [
       {
-       "score": 0.0257,
-       "centre_row": 42737,
-       "lon": 4.8639601,
-       "lat": 45.7844916,
+       "score": 0.0494,
+       "centre_row": 48479,
+       "lon": 4.9155459,
+       "lat": 45.7777227,
        "n": {
-        "crown<4": 12,
+        "crown<4": 11,
+        "crown4-8": 7,
+        "crown>=8": 7
+       },
+       "det": {
+        "crown<4": 4,
+        "crown4-8": 5,
+        "crown>=8": 7
+       }
+      },
+      {
+       "score": 0.0561,
+       "centre_row": 41240,
+       "lon": 4.8392074,
+       "lat": 45.7555883,
+       "n": {
+        "crown<4": 8,
         "crown4-8": 12,
-        "crown>=8": 13
+        "crown>=8": 6
        },
        "det": {
         "crown<4": 3,
         "crown4-8": 8,
-        "crown>=8": 13
+        "crown>=8": 5
        }
       },
       {
-       "score": 0.0282,
-       "centre_row": 42064,
-       "lon": 4.9180118,
-       "lat": 45.7787007,
-       "n": {
-        "crown<4": 16,
-        "crown4-8": 20,
-        "crown>=8": 8
-       },
-       "det": {
-        "crown<4": 4,
-        "crown4-8": 13,
-        "crown>=8": 8
-       }
-      },
-      {
-       "score": 0.029,
-       "centre_row": 7164,
-       "lon": 4.8835338,
-       "lat": 45.7104685,
-       "n": {
-        "crown<4": 7,
-        "crown4-8": 9,
-        "crown>=8": 11
-       },
-       "det": {
-        "crown<4": 2,
-        "crown4-8": 6,
-        "crown>=8": 11
-       }
-      },
-      {
-       "score": 0.035,
-       "centre_row": 41342,
-       "lon": 4.8350575,
-       "lat": 45.7497244,
+       "score": 0.0664,
+       "centre_row": 8141,
+       "lon": 4.8861899,
+       "lat": 45.7299336,
        "n": {
         "crown<4": 6,
-        "crown4-8": 18,
-        "crown>=8": 18
-       },
-       "det": {
-        "crown<4": 1,
-        "crown4-8": 12,
-        "crown>=8": 17
-       }
-      },
-      {
-       "score": 0.035,
-       "centre_row": 79060,
-       "lon": 4.9733728,
-       "lat": 45.7727963,
-       "n": {
-        "crown<4": 9,
-        "crown4-8": 6,
+        "crown4-8": 9,
         "crown>=8": 6
        },
        "det": {
         "crown<4": 2,
-        "crown4-8": 4,
+        "crown4-8": 5,
+        "crown>=8": 6
+       }
+      },
+      {
+       "score": 0.069,
+       "centre_row": 39314,
+       "lon": 4.8402844,
+       "lat": 45.7575779,
+       "n": {
+        "crown<4": 7,
+        "crown4-8": 14,
+        "crown>=8": 9
+       },
+       "det": {
+        "crown<4": 3,
+        "crown4-8": 9,
+        "crown>=8": 9
+       }
+      },
+      {
+       "score": 0.1034,
+       "centre_row": 83281,
+       "lon": 4.8230931,
+       "lat": 45.7308379,
+       "n": {
+        "crown<4": 9,
+        "crown4-8": 9,
+        "crown>=8": 6
+       },
+       "det": {
+        "crown<4": 4,
+        "crown4-8": 5,
         "crown>=8": 6
        }
       }
      ],
      "window": {
-      "n_trees": 37,
+      "n_trees": 25,
       "acq": "2019-09",
       "groups": {
        "crown<4": {
-        "n": 12,
-        "det": 3,
-        "crown_median": 2.0
+        "n": 11,
+        "det": 4,
+        "crown_median": 3.0
        },
        "crown4-8": {
-        "n": 12,
-        "det": 8,
-        "crown_median": 6.0
+        "n": 7,
+        "det": 5,
+        "crown_median": 5.0
        },
        "crown>=8": {
-        "n": 13,
-        "det": 13,
-        "crown_median": 8.0
+        "n": 7,
+        "det": 7,
+        "crown_median": 13.0
        }
-      }
+      },
+      "planting_years": [
+       2007,
+       2017
+      ]
      }
     },
     "b": {
@@ -90539,9 +90543,9 @@
     }
    },
    "definition": "windows of the four Discussion image cases (Fig. 9): rule, candidate count, city reference rate of every group, the five best windows and the counts of the first window as drawn",
-   "source": "species_trees.parquet; canyon tables; verify_27_cases.py",
+   "source": "species_trees.parquet; canyon tables (v34); verify_27_cases.py (v42 rule for case a)",
    "cls": "B",
-   "note": "a window qualifies when every group reaches its minimum count, it holds at most 45 trees and no excluded tree; ranked by the mean absolute difference from the city rates"
+   "note": "a window qualifies when every group reaches its minimum count, it holds at most 45 trees and no excluded tree; ranked by the mean absolute difference from the city rates; case a uses only trees planted before the acquisition year, in the window and in the city rates"
   },
   "S29.height_class": {
    "value": {
@@ -100779,6 +100783,7 @@
   "[   27.5s] wien: trees v1 0.499 v2 0.680, midpoints v1 0.083 v2 0.142 (n 1574)",
   "[   27.5s] midpoints: separation v1 31.7, v2 39.9 points; v2 larger in 22 of 23 cities; midpoint share v1 0.148, v2 0.211; reader check v1 5000/5000, v2 5000/5000",
   "[   31.9s] LiDAR: J v1 0.412, v2 0.539; v2 larger in 9 of 9 runs; TPR gain 0.159, FPR gain 0.035",
-  "[   31.9s] relative reduction: all 0.307, >=8 m 0.490, >=12 m 0.502; pooled detection v1 0.4475 v2 0.6236"
+  "[   31.9s] relative reduction: all 0.307, >=8 m 0.490, >=12 m 0.502; pooled detection v1 0.4475 v2 0.6236",
+  "[v42] stage 27: S28.cases case a re-selected, every tree of the window planted before the acquisition year and city rates over the same trees (Lyon window row 42737 -> 48479)"
  ]
 }
