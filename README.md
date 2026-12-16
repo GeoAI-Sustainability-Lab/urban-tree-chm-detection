@@ -9,8 +9,8 @@ is at least 2 m. The same rule at 25,490 between-tree midpoints gives the backgr
 give a crown-diameter detection function that can be carried to another city.
 
 Author: Yu-Chun Hsu, Department of Forestry, National Chung Hsing University, Taichung, Taiwan
-(ORCID https://orcid.org/0000-0002-6616-6906). Citation metadata is in `CITATION.cff` and `.zenodo.json`; a DOI is
-minted on Zenodo for every release.
+(ORCID https://orcid.org/0000-0002-6616-6906). Archived on Zenodo: https://doi.org/10.5281/zenodo.25282423 (all
+versions; v1.0.0 is https://doi.org/10.5281/zenodo.25282424). Citation metadata is in `CITATION.cff` and `.zenodo.json`.
 
 The repository contains no original inventory records, CHM tiles, ALS tiles, building footprints or street-level
 images. It provides the tree-level values of the ALS check, the image keys and labels of the street-level check,
@@ -124,7 +124,7 @@ Research Center, SMARTer) and Grant NSTC 114-2121-M-005-007-MY2.
 
 Code is released under the MIT License (`LICENSE`). Derived data are released under the terms in
 [`DATA_LICENSE.md`](DATA_LICENSE.md); source observations keep their original provider terms. Please cite the
-Zenodo record of this repository (`CITATION.cff`).
+Zenodo record of this repository, https://doi.org/10.5281/zenodo.25282423 (`CITATION.cff`).
 
 ## Contact
 

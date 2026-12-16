@@ -4,6 +4,7 @@ title: "urban-tree-chm-detection: tree-level benchmark of global 1 m canopy heig
 version: 1.0.0
 date-released: 2026-12-16
 license: MIT
+doi: "10.5281/zenodo.25282423"
 repository-code: "https://github.com/GeoAI-Sustainability-Lab/urban-tree-chm-detection"
 authors:
   - family-names: Hsu
