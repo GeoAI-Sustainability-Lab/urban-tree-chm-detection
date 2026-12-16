@@ -7,7 +7,9 @@ holds at most 45 inventoried trees (so that the markers of Fig. 9 stay legible).
 difference between the CHM v2 detection rate of each group in the window and in the whole city, so the chosen window shows the city's
 typical contrast; ties go to the window with more trees, then to the lower row number. The first window of each case is drawn in Fig. 9.
 
-  a  crown size, Lyon: recorded crown < 4 m, 4-8 m and >= 8 m; no leaf-off deciduous tree and no sun-side flag in the window
+  a  crown size, Lyon: recorded crown < 4 m, 4-8 m and >= 8 m; no leaf-off deciduous tree and no sun-side flag in the window, and every
+     tree of the window planted before the acquisition year (inventory planting year, the field of S6.planting); the city reference
+     rates of this case are computed over the trees that meet the same conditions (v42: the v41 window held trees planted after the image)
   b  narrow crowns, Los Angeles County: palms and other trees >= 12 m (neither leaf-off deciduous nor flagged); no flag in the window
   c  leaf-off acquisition, Tokyo (image of February 2020): deciduous and evergreen trees >= 8 m, no palms; every tree of the window in
      that image and none flagged
@@ -33,7 +35,7 @@ SP['palm'] = SP.genus.isin(taxa.PALM_GENERA)
 
 
 def city(c):
-    T = load(c)[['row', 'blk', 'miss2', 'shaded', 'acq']]
+    T = load(c)[['row', 'blk', 'miss2', 'shaded', 'acq', 'acq_year', 'plant_year']]
     D = SP[SP.city == c].merge(T, on='row', how='left')
     assert (D.det == 1 - D.miss2).all() and (D.sun == D.shaded).all()
     lat0 = float(D.lat.median())
@@ -85,13 +87,16 @@ def in_box(D, t):
 R = {}
 # a: crown size, Lyon
 D = city('lyon')
-gen = (D.lodec == 0) & (D.sun == 0)
+py = pd.to_numeric(D.plant_year, errors='coerce').where(lambda v: v.between(1800, 2026))
+pre = py.notna() & (py < D.acq_year)                 # planted before the acquisition year
+gen = (D.lodec == 0) & (D.sun == 0) & pre
 cg = pd.cut(D.crown_m, [0, 4, 8, 100], right=False, labels=['crown<4', 'crown4-8', 'crown>=8']).astype(object)
 grp = cg.where(gen & D.crown_m.notna())
 S = select(D, grp, {'crown<4': 6, 'crown4-8': 6, 'crown>=8': 6}, exclude=~gen)
 W = in_box(D, S['top'][0]); gW = grp.loc[W.index]
 S['window'] = dict(n_trees=int(len(W)), acq=W.acq.astype(str).str[:7].mode().iloc[0],
-                   groups={g: dict(n=int((gW == g).sum()), det=int(W.det[gW == g].sum()), crown_median=float(W.crown_m[gW == g].median())) for g in S['need']})
+                   groups={g: dict(n=int((gW == g).sum()), det=int(W.det[gW == g].sum()), crown_median=float(W.crown_m[gW == g].median())) for g in S['need']},
+                   planting_years=[int(py.loc[W.index].min()), int(py.loc[W.index].max())])
 R['a'] = dict(city='lyon', **S)
 # b: narrow crowns, Los Angeles County
 D = city('lacounty')
@@ -133,6 +138,6 @@ for k, v in R.items():
 fact('S28.cases', dict(R, rule=dict(window_m=[2 * HALF_W, 2 * HALF_H], max_trees=MAXN)), 'windows of the four Discussion image cases (Fig. 9): rule, candidate count, city reference rate of every group, '
      'the five best windows and the counts of the first window as drawn', 'species_trees.parquet; canyon tables; verify_27_cases.py', 'B',
      note='a window qualifies when every group reaches its minimum count, it holds at most 45 trees and no excluded tree; ranked by the mean '
-          'absolute difference from the city rates')
+          'absolute difference from the city rates; case a uses only trees planted before the acquisition year, in the window and in the city rates')
 save()
 json.dump(R, open(os.path.join(MS, 'outputs', 'discussion_cases.json'), 'w'), indent=1)
