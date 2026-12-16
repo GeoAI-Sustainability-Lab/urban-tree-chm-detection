@@ -1,0 +1,6 @@
+Inventory,Names,Trees,Species,Genus,Unassigned,Trees assigned to species,Sources of scientific names (in order of use)
+Taipei and Taichung (Chinese),330,103589,297,7,26,0.9470000000000001,Main Chinese name in the TaiCOL Catalogue of Life in Taiwan; Chinese names in Plants of Taiwan; alternative names in TaiCOL
+Tokyo (Japanese),444,226191,327,38,79,0.922,Standard Japanese name in YList; YList records that list the name as an alternative name
+Bogotá (Spanish),397,650604,224,83,90,0.7859999999999999,"Felling and planting records of SIGAU, the tree information system of the botanical garden; protected-tree and herbarium records of SIGAU; scientific names given to each name by the district environment secretariat; the secretariat's list of trees and shrubs for restoration; name counts of the previous tree census; the tree monograph of Mahecha Vega et al.; the database of common names of Colombian plants of Bernal et al.; GBIF Backbone Taxonomy where the name itself is a scientific name"
+São Paulo (Portuguese),198,7109,174,18,6,0.9440000000000001,Genus indicated by the common name plus the specific epithet recorded in the inventory; accepted name in World Flora Online; Flora e Funga do Brasil; technical manual of urban tree planting of the city of São Paulo
+Total,1369,987493,1022,146,201,0.835,

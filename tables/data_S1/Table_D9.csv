@@ -1,0 +1,26 @@
+City,AUC,Largest group by SHAP share,Largest group by permutation,Top two features,"Stratum with the lowest detection (share of city trees, detection rate)",Highest stratum detection rate
+London Camden,0.89,tree itself (59%),tree itself,"leaf habit, aspect ratio","deciduous, aspect ratio > 0.8 (48%, 49%)",0.69
+Christchurch,0.86,tree itself (59%),tree itself,"leaf habit, slope","evergreen, slope ≤ 1.5° (9%, 33%)",0.51
+Wellington,0.9,tree itself (55%),tree itself,"leaf habit, distance to nearest inventoried tree","deciduous, distance to nearest inventoried tree > 8.4 m (6%, 45%)",0.65
+Barcelona,0.76,tree itself (43%),tree itself,"DBH, trees within 15 m","DBH ≤ 19 cm, trees within 15 m ≤ 5.0 trees (39%, 49%)",0.79
+Paris,0.9,tree itself (54%),tree itself,"leaf habit, DBH","evergreen, DBH ≤ 26 cm (0%, 41%)",0.94
+Buenos Aires,0.73,tree itself (32%),tree density,"leaf habit, trees within 15 m","deciduous, trees within 15 m ≤ 4.0 trees (38%, 57%)",0.68
+Edinburgh,0.87,tree itself (47%),tree itself,"leaf habit, distance to nearest inventoried tree","evergreen, distance to nearest inventoried tree > 5.3 m (2%, 80%)",0.89
+Tokyo,0.84,tree itself (57%),tree itself,"leaf habit, elevation","deciduous, elevation ≤ 39 m (27%, 17%)",0.32
+Berlin,0.91,tree itself (58%),tree itself,"leaf habit, distance to nearest inventoried tree","deciduous, distance to nearest inventoried tree > 8.7 m (50%, 77%)",0.95
+Bogotá,0.85,tree itself (53%),tree density,"trees within 15 m, elevation","trees within 15 m ≤ 8.0 trees, elevation ≤ 2560 m (30%, 33%)",0.66
+Bordeaux,0.89,tree itself (57%),tree itself,"leaf habit, height","deciduous, height ≤ 8.0 m (53%, 25%)",0.82
+Bologna,0.87,tree itself (63%),tree itself,"leaf habit, height","deciduous, height ≤ 9.0 m (61%, 61%)",0.95
+Los Angeles County,0.86,tree itself (62%),tree itself,"leaf habit, elevation","deciduous, elevation ≤ 164 m (15%, 55%)",0.8
+Vancouver,0.86,tree itself (63%),tree itself,"leaf habit, aspect ratio","deciduous, aspect ratio > 0.3 (47%, 69%)",0.78
+Milan,0.85,tree itself (46%),tree itself,"leaf habit, trees within 50 m","deciduous, trees within 50 m ≤ 32 trees (47%, 56%)",0.64
+Vienna,0.9,tree itself (48%),tree itself,"leaf habit, aspect ratio","deciduous, aspect ratio > 0.4 (50%, 61%)",0.92
+São Paulo,0.77,tree itself (30%),tree density,"leaf habit, trees within 15 m","deciduous, trees within 15 m ≤ 2.0 trees (14%, 62%)",0.83
+Taichung,0.93,tree density (45%),tree density,"trees within 15 m, trees within 50 m","trees within 15 m ≤ 9.0 trees, trees within 50 m ≤ 43 trees (44%, 45%)",0.85
+Taipei,0.87,tree itself (53%),tree itself,"leaf habit, trees within 15 m","deciduous, trees within 15 m ≤ 5.0 trees (21%, 51%)",0.85
+Dublin,0.93,tree itself (49%),tree itself,"leaf-off acquisition, leaf habit","leaf-off acquisition, deciduous (38%, 34%)",0.98
+Lyon,0.91,tree itself (60%),tree itself,"leaf habit, tree age","evergreen, tree age ≤ 10 yr (2%, 20%)",0.82
+Amsterdam,0.91,tree itself (58%),tree itself,"leaf habit, tree age","deciduous, tree age ≤ 29 yr (49%, 57%)",0.95
+Adelaide,0.76,tree itself (32%),tree itself,"leaf habit, building height within 30 m","deciduous, building height within 30 m > 5.7 m (42%, 37%)",0.61
+Sydney,0.83,buildings (33%),tree itself,"building height within 30 m, leaf habit","building height within 30 m > 7.5 m, deciduous (18%, 32%)",0.72
+Hong Kong,0.92,tree itself (39%),tree density,"leaf habit, trees within 15 m","deciduous, trees within 15 m ≤ 19 trees (1%, 87%)",0.98

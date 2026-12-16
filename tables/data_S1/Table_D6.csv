@@ -1,0 +1,6 @@
+Model,r,A(1 − r),Leaf-off,Aspect ratio,Median height,R²
+r only,−1.49 (0.40),–,–,–,–,0.23
+A(1 − r) only,–,3.13 (0.60),–,–,–,0.29
+Calendar rule and other variables,–,–,0.93 (0.39),1.33 (0.41),–,0.34
+A(1 − r) and other variables,–,2.73 (0.59),–,1.31 (0.40),–,0.41
+"A(1 − r), other variables and median height",–,2.20 (0.41),–,1.22 (0.32),−0.15 (0.05),0.55

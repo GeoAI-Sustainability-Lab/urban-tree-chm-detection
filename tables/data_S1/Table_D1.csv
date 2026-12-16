@@ -1,0 +1,16 @@
+City,Crown record,Trees,Share of population,Median crown diameter,Window,Diameter at 50%,Diameter at 90%,"AUC, crown diameter","AUC, height"
+London Camden,Value,11602,1,4,3.7,4,8.2,0.83,0.83
+Christchurch,Value,71803,0.99,3,4.3,4.9,13.5,0.79,0.79
+Edinburgh,Class midpoint,49788,1,7.5,3.3,1.6,6.8,0.7,0.73
+Tokyo,Value,148555,0.66,3,4.8,6.9,Not reached,0.65,0.64
+Berlin,Value,308803,0.85,7,3.6,3,8,0.81,0.83
+Bordeaux,Value,6713,0.28,7,4.2,5.4,12,0.79,0.82
+Los Angeles County,Value,161436,1,4.3,4.9,2.5,6.9,0.77,0.73
+Milan,Value,160366,0.99,2,4.2,2.9,9.5,0.71,0.7
+Vienna,Class midpoint,97913,1,5,4,2.4,7.6,0.77,0.75
+São Paulo,Value,7211,0.99,6,5.5,0.5,20.3,0.62,0.63
+Taichung,Value,14957,1,6.4,5.4,2.3,15.5,0.62,0.65
+Dublin,Class midpoint,11019,1,7.5,3.6,4.2,13,0.74,0.73
+Lyon,Value,87641,1,5,4.2,4.1,9.4,0.83,0.82
+Sydney,Value,35303,1,6,5,4.6,Not reached,0.64,0.62
+Hong Kong,Value,135685,1,4,5.5,0.5,1.6,0.55,0.64
