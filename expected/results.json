@@ -1,0 +1,389 @@
+{
+ "headline": {
+  "n_cities": 25,
+  "n_trees": 3358655,
+  "v2_detection_city_median": 0.6464572192513369,
+  "v1_detection_city_median": 0.4834654446371067,
+  "tree_minus_gap_pp_median": 39.862514827995255,
+  "gap_rate_city_median": 0.21052631578947367,
+  "crown_c50_observed_median_m": 2.9999999999999996,
+  "undetected_share_of_trees_median": 0.35409109230149133,
+  "undetected_share_of_crown_area_median": 0.13880395226892525
+ },
+ "als": {
+  "per_run": {
+   "wellington": {
+    "n_trees": 10441,
+    "n_sampled": 10441,
+    "present6": 0.9536442869456948,
+    "present10": 0.979503878938799,
+    "present6_far5": 0.9426430693708823,
+    "n_far5": 7741,
+    "om_v1_all": 0.5856718705104875,
+    "om_v2_all": 0.4339622641509434,
+    "om_v1_confirmed": 0.5664356733956011,
+    "om_v2_confirmed": 0.4072511800743196,
+    "om_v2_unconfirmed": 0.9834710743801653,
+    "om_v2_confirmed_far5": 0.36398519939701246,
+    "diff_all_confirmed": 0.026711084076623814,
+    "r_inv_als": 0.6726547031713761,
+    "n_confirmed": 9957,
+    "n_unconfirmed": 484,
+    "share_undetected_confirmed": 0.8949459280512028
+   },
+   "christchurch": {
+    "n_trees": 72588,
+    "n_sampled": 71854,
+    "present6": 0.8619144376095972,
+    "present10": 0.9013972778133438,
+    "present6_far5": 0.8560092751528292,
+    "n_far5": 66414,
+    "om_v1_all": 0.7531383082361455,
+    "om_v2_all": 0.5805383138029894,
+    "om_v1_confirmed": 0.7180617451398308,
+    "om_v2_confirmed": 0.5165988503519989,
+    "om_v2_unconfirmed": 0.9796412013706914,
+    "om_v2_confirmed_far5": 0.5137992295650032,
+    "diff_all_confirmed": 0.06393946345099044,
+    "r_inv_als": 0.7060618477760259,
+    "n_confirmed": 61932,
+    "n_unconfirmed": 9922,
+    "share_undetected_confirmed": 0.7669847053746943
+   },
+   "camden2018": {
+    "n_trees": 11621,
+    "n_sampled": 11621,
+    "present6": 0.9136907322949832,
+    "present10": 0.9805524481542036,
+    "present6_far5": 0.8939568345323741,
+    "n_far5": 6950,
+    "om_v1_all": 0.5393683848205835,
+    "om_v2_all": 0.41399191119525,
+    "om_v1_confirmed": 0.5029195705405914,
+    "om_v2_confirmed": 0.36748916933509135,
+    "om_v2_unconfirmed": 0.9062811565304087,
+    "om_v2_confirmed_far5": 0.26444551746338324,
+    "diff_all_confirmed": 0.046502741860158625,
+    "r_inv_als": 0.6111432405439702,
+    "n_confirmed": 10618,
+    "n_unconfirmed": 1003,
+    "share_undetected_confirmed": 0.8110579921014341
+   },
+   "camden2020": {
+    "n_trees": 11621,
+    "n_sampled": 10961,
+    "present6": 0.7926284098166225,
+    "present10": 0.938874190311103,
+    "present6_far5": 0.7408029308502518,
+    "n_far5": 6551,
+    "om_v1_all": 0.5327068698111486,
+    "om_v2_all": 0.40790073898366935,
+    "om_v1_confirmed": 0.49505064456721914,
+    "om_v2_confirmed": 0.3606123388581952,
+    "om_v2_unconfirmed": 0.5886493620765508,
+    "om_v2_confirmed_far5": 0.2450030908716258,
+    "diff_all_confirmed": 0.04728840012547414,
+    "r_inv_als": 0.3981720823719423,
+    "n_confirmed": 8688,
+    "n_unconfirmed": 2273,
+    "share_undetected_confirmed": 0.7007380899127712
+   },
+   "amsterdam": {
+    "n_trees": 256036,
+    "n_sampled": 255946,
+    "present6": 0.9631914544474225,
+    "present10": 0.979878568135466,
+    "present6_far5": 0.9616691793535568,
+    "n_far5": 229502,
+    "om_v1_all": 0.3762121697545576,
+    "om_v2_all": 0.26513795878818186,
+    "om_v1_confirmed": 0.3559517290335666,
+    "om_v2_confirmed": 0.2436588581279789,
+    "om_v2_unconfirmed": 0.8271945653327673,
+    "om_v2_confirmed_far5": 0.2228495049953558,
+    "diff_all_confirmed": 0.02147910066020295,
+    "n_confirmed": 246525,
+    "n_unconfirmed": 9421,
+    "share_undetected_confirmed": 0.8851623170893445
+   },
+   "paris": {
+    "n_trees": 109241,
+    "n_sampled": 109241,
+    "present6": 0.9666608690876136,
+    "present10": 0.9895552036323358,
+    "present6_far5": 0.9618744367677982,
+    "n_far5": 83225,
+    "om_v1_all": 0.3592057926968812,
+    "om_v2_all": 0.18709092739905347,
+    "om_v1_confirmed": 0.3424464246820519,
+    "om_v2_confirmed": 0.1681076525345884,
+    "om_v2_unconfirmed": 0.7375068643602416,
+    "om_v2_confirmed_far5": 0.11351371608454505,
+    "diff_all_confirmed": 0.018983274864465077,
+    "r_inv_als": 0.5403655153453153,
+    "n_confirmed": 105599,
+    "n_unconfirmed": 3642,
+    "share_undetected_confirmed": 0.8685781387611312
+   },
+   "lyon": {
+    "n_trees": 87641,
+    "n_sampled": 87641,
+    "present6": 0.9340034915165276,
+    "present10": 0.9605321710158488,
+    "present6_far5": 0.9288426763110308,
+    "n_far5": 77420,
+    "om_v1_all": 0.5674513070366609,
+    "om_v2_all": 0.410196141075524,
+    "om_v1_confirmed": 0.5402714489903123,
+    "om_v2_confirmed": 0.3724544021891836,
+    "om_v2_unconfirmed": 0.94432918395574,
+    "om_v2_confirmed_far5": 0.3481942957266621,
+    "diff_all_confirmed": 0.037741738886340415,
+    "r_inv_als": 0.7987433694064018,
+    "n_confirmed": 81857,
+    "n_unconfirmed": 5784,
+    "share_undetected_confirmed": 0.8480667593880389
+   },
+   "bordeaux": {
+    "n_trees": 23781,
+    "n_sampled": 23781,
+    "present6": 0.9343173121399436,
+    "present10": 0.9538286867667466,
+    "present6_far5": 0.9253422235692277,
+    "n_far5": 19797,
+    "om_v1_all": 0.6846221773684874,
+    "om_v2_all": 0.548715361002481,
+    "om_v1_confirmed": 0.6646563751744002,
+    "om_v2_confirmed": 0.5216706422431252,
+    "om_v2_unconfirmed": 0.9334186939820742,
+    "om_v2_confirmed_far5": 0.49282166057099186,
+    "diff_all_confirmed": 0.027044718759355768,
+    "r_inv_als": 0.7575129299918132,
+    "n_confirmed": 22219,
+    "n_unconfirmed": 1562,
+    "share_undetected_confirmed": 0.8882673001762585
+   },
+   "lacounty": {
+    "n_trees": 25189,
+    "n_sampled": 25189,
+    "present6": 0.9271904402715471,
+    "present10": 0.9513676604867204,
+    "present6_far5": 0.923753291988786,
+    "n_far5": 23542,
+    "om_v1_all": 0.3959664933105721,
+    "om_v2_all": 0.21557028861804756,
+    "om_v1_confirmed": 0.38488546349818026,
+    "om_v2_confirmed": 0.1999143652322843,
+    "om_v2_unconfirmed": 0.4149400218102508,
+    "om_v2_confirmed_far5": 0.1918425529958155,
+    "diff_all_confirmed": 0.015655923385763243,
+    "n_confirmed": 23355,
+    "n_unconfirmed": 1834,
+    "share_undetected_confirmed": 0.859852670349908
+   }
+  },
+  "by_als_height_far5": {
+   "[2, 4)": {
+    "min": 0.6012084592145015,
+    "max": 0.9167184586699814,
+    "median": 0.8264947245017585,
+    "n": 9
+   },
+   "[4, 8)": {
+    "min": 0.28068726251445564,
+    "max": 0.8007609823590454,
+    "median": 0.46503661705646115,
+    "n": 9
+   },
+   "[8, 12)": {
+    "min": 0.10063391442155309,
+    "max": 0.5217729393468118,
+    "median": 0.14022988505747128,
+    "n": 9
+   },
+   "[12, 16)": {
+    "min": 0.03735916605243761,
+    "max": 0.27228464419475656,
+    "median": 0.06873111782477341,
+    "n": 9
+   },
+   "[16, 20)": {
+    "min": 0.020627402526084568,
+    "max": 0.09069069069069069,
+    "median": 0.04559270516717325,
+    "n": 9
+   },
+   "[20, 40)": {
+    "min": 0.012461193515005175,
+    "max": 0.125,
+    "median": 0.06640625,
+    "n": 9
+   }
+  }
+ },
+ "streetview_author": {
+  "n_cells": 600,
+  "judged": 441,
+  "strata": {
+   "dublin|detected": {
+    "n": 30,
+    "judged": 26,
+    "P": 19,
+    "N": 7,
+    "U": 4,
+    "p": 0.7307692307692307,
+    "lo": 0.5391659658023868,
+    "hi": 0.8629572447493261
+   },
+   "dublin|omitted": {
+    "n": 60,
+    "judged": 44,
+    "P": 32,
+    "N": 12,
+    "U": 16,
+    "p": 0.7272727272727273,
+    "lo": 0.581508453144907,
+    "hi": 0.8365377660450867
+   },
+   "lacounty|lidar_present": {
+    "n": 60,
+    "judged": 42,
+    "P": 30,
+    "N": 12,
+    "U": 18,
+    "p": 0.7142857142857143,
+    "lo": 0.5643250392275445,
+    "hi": 0.8283314125542434
+   },
+   "lacounty|lidar_unconfirmed": {
+    "n": 60,
+    "judged": 39,
+    "P": 27,
+    "N": 12,
+    "U": 21,
+    "p": 0.6923076923076923,
+    "lo": 0.535784513844354,
+    "hi": 0.8143424655401694
+   },
+   "taipei|detected": {
+    "n": 90,
+    "judged": 70,
+    "P": 54,
+    "N": 16,
+    "U": 20,
+    "p": 0.7714285714285715,
+    "lo": 0.6604944698154658,
+    "hi": 0.8541205981137232
+   },
+   "taipei|omitted": {
+    "n": 150,
+    "judged": 101,
+    "P": 67,
+    "N": 34,
+    "U": 49,
+    "p": 0.6633663366336634,
+    "lo": 0.5667248954458904,
+    "hi": 0.7480356576170158
+   },
+   "taipei|omitted_sunward": {
+    "n": 60,
+    "judged": 47,
+    "P": 38,
+    "N": 9,
+    "U": 13,
+    "p": 0.8085106382978723,
+    "lo": 0.674557199356223,
+    "hi": 0.8958418439468988
+   },
+   "tokyo|detected": {
+    "n": 30,
+    "judged": 22,
+    "P": 18,
+    "N": 4,
+    "U": 8,
+    "p": 0.8181818181818182,
+    "lo": 0.6148297802336213,
+    "hi": 0.9269323397589488
+   },
+   "tokyo|omitted": {
+    "n": 60,
+    "judged": 50,
+    "P": 37,
+    "N": 13,
+    "U": 10,
+    "p": 0.74,
+    "lo": 0.6044657801100008,
+    "hi": 0.8412862034863262
+   }
+  },
+  "ratios": {
+   "taipei|omitted/detected": {
+    "ratio": 0.8599193252658599,
+    "lo": 0.7061460863067439,
+    "hi": 1.0396039603960396,
+    "n_num": 101,
+    "n_den": 70
+   },
+   "taipei|omitted_sunward/detected": {
+    "ratio": 1.0480693459416863,
+    "lo": 0.8687943262411347,
+    "hi": 1.2675418741511997,
+    "n_num": 47,
+    "n_den": 70
+   },
+   "dublin|omitted/detected": {
+    "ratio": 0.9952153110047848,
+    "lo": 0.7450592885375494,
+    "hi": 1.3506493506493507,
+    "n_num": 44,
+    "n_den": 26
+   },
+   "tokyo|omitted/detected": {
+    "ratio": 0.9044444444444444,
+    "lo": 0.6947368421052631,
+    "hi": 1.2026666666666668,
+    "n_num": 50,
+    "n_den": 22
+   },
+   "lacounty|lidar_unconfirmed/lidar_present": {
+    "ratio": 0.9692307692307692,
+    "lo": 0.7179487179487181,
+    "hi": 1.3012820512820513,
+    "n_num": 39,
+    "n_den": 42
+   }
+  },
+  "seed": 20261125,
+  "n_boot": 4000
+ },
+ "crown_function": {
+  "n_cities_adj": 13,
+  "c50_adj": {
+   "median": 4.369156035882536,
+   "q1": 3.114361693210094,
+   "q3": 6.161949107453274,
+   "min": 0.10000000149011612,
+   "max": 7.339912081879807,
+   "argmin": "hongkong",
+   "argmax": "tokyo"
+  },
+  "rho_vs_bins": 0.9505494505494506,
+  "rho_gsd": 0.0,
+  "p_gsd": 1.0,
+  "c90_adj": {
+   "median_reached": 9.990169459494973,
+   "n_reached": 11,
+   "not_reached": [
+    "sydney",
+    "tokyo"
+   ]
+  },
+  "cv_adj": 0.4679458923521719,
+  "cv_raw_same": 0.574206554424117,
+  "shift": {
+   "median": 0.815836602974592,
+   "min": 0.0,
+   "max": 2.833862602357855
+  }
+ }
+}
