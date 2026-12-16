@@ -87,7 +87,7 @@ def main() -> None:
     for n in [f"D{i}" for i in range(1, 10)]:
         if not (ROOT / "tables" / "data_S1" / f"Table_{n}.csv").is_file():
             failures.append(f"Missing tables/data_S1/Table_{n}.csv")
-    for n in [f"S{i}" for i in range(1, 7)]:
+    for n in [f"S{i}" for i in range(1, 8)]:
         if not (ROOT / "tables" / "supplementary" / f"Table_{n}.csv").is_file():
             failures.append(f"Missing tables/supplementary/Table_{n}.csv")
     meta = json.loads((ROOT / ".zenodo.json").read_text(encoding="utf-8"))
