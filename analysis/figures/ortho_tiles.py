@@ -23,6 +23,9 @@ SERVICES = {
     'ign': dict(url='https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal'
                     '&TILEMATRIXSET=PM&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}&FORMAT=image/jpeg', zmax=20,
                 licence='Licence Ouverte 2.0', attribution='IGN, BD ORTHO'),
+    'ign2020': dict(url='https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS2020&STYLE=normal'
+                        '&TILEMATRIXSET=PM&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}&FORMAT=image/jpeg', zmax=19,
+                    licence='Licence Ouverte 2.0', attribution='IGN, BD ORTHO 2020', year=2020),     # v42: the campaign closest to the 2019 CHM image of Lyon
     'icgc': dict(url='https://geoserveis.icgc.cat/icc_mapesmultibase/noutm/wmts/orto/GRID3857/{z}/{x}/{y}.jpeg', zmax=20,
                  licence='CC BY 4.0', attribution='Institut Cartogràfic i Geològic de Catalunya, ortofoto'),
     'six': dict(url='https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer/tile/{z}/{y}/{x}', zmax=21,

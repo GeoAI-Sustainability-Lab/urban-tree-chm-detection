@@ -21,9 +21,27 @@ os.makedirs(CASEDIR, exist_ok=True)
 HALF_W, HALF_H = 60.0, 42.0
 BASE2 = 'https://dataforgood-fb-data.s3.amazonaws.com/forests/v2/global/dinov3_global_chm_v2_ml3/chm'
 BASE1 = 'https://dataforgood-fb-data.s3.amazonaws.com/forests/v1/alsgedi_global_v6_float/chm'
-SRC = dict(lyon=('ign', 19), lacounty=('naip', None), tokyo=('gsi', 18), taipei=('nlsc', 19))
+SRC = dict(lyon=('ign2020', 19), lacounty=('naip', None), tokyo=('gsi', 18), taipei=('nlsc', 19))      # v42: Lyon on BD ORTHO 2020
 CITYN = dict(lyon='Lyon', lacounty='Los Angeles County', tokyo='Tokyo', taipei='Taipei')
 SEL = json.load(open(os.path.join(ROOT, 'outputs', 'discussion_cases.json')))
+
+
+def archived(case, c, box):
+    """v42: the orthophoto and CHM windows archived by an earlier run for the same box (data_root/cases), or None."""
+    js = os.path.join(CASEDIR, f'case{case}_{c}_ortho.json')
+    if not os.path.exists(js):
+        return None
+    meta = json.load(open(js))
+    if not np.allclose(meta['box_epsg3857'], box, rtol=0, atol=1e-6):
+        return None
+    import rasterio
+    from PIL import Image as PILImage
+    out = dict(img=np.asarray(PILImage.open(os.path.join(CASEDIR, f'case{case}_{c}_ortho.png')).convert('RGB')),
+               src={k: v for k, v in meta.items() if k != 'box_epsg3857'})
+    for ver in (1, 2):
+        with rasterio.open(os.path.join(CASEDIR, f'case{case}_{c}_chm_v{ver}.tif')) as r:
+            out[f'v{ver}'] = (r.read(1), r.transform, r.tags()['source'], r.crs)
+    return out
 V = vlib()
 
 
@@ -71,14 +89,22 @@ def window(case, rank=0):
     Xc, Yc = O.merc(lon0, lat0)
     X0, X1, Y0, Y1 = Xc - HALF_W / k, Xc + HALF_W / k, Yc - HALF_H / k, Yc + HALF_H / k
     svc, z = SRC[c]
-    if svc == 'naip':
+    A0 = archived(case, c, (X0, Y0, X1, Y1)) if rank == 0 else None
+    if A0 is not None:
+        img, src_info = A0['img'], A0['src']
+    elif svc == 'naip':
         img, used = O.naip_pc(X0, Y0, X1, Y1, 800, 560, year=2020, cache=CASEDIR)
         src_info = dict(service='naip_pc', attribution=O.NAIP_PC['attribution'], licence=O.NAIP_PC['licence'], items=used)
     else:
         img = O.window(svc, X0, Y0, X1, Y1, z, cache=CASEDIR)
-        src_info = dict(service=svc, zoom=z, attribution=O.SERVICES[svc]['attribution'], licence=O.SERVICES[svc]['licence'])
-    a2, t2, u2, crs = chm(lon0, lat0, X0, Y0, X1, Y1, 2)
-    a1, t1, u1, _ = chm(lon0, lat0, X0, Y0, X1, Y1, 1)
+        src_info = dict(service=svc, zoom=z, attribution=O.SERVICES[svc]['attribution'], licence=O.SERVICES[svc]['licence'],
+                        **({'year': O.SERVICES[svc]['year']} if 'year' in O.SERVICES[svc] else {}))
+    if A0 is not None:
+        a2, t2, u2, crs = A0['v2']
+        a1, t1, u1, _ = A0['v1']
+    else:
+        a2, t2, u2, crs = chm(lon0, lat0, X0, Y0, X1, Y1, 2)
+        a1, t1, u1, _ = chm(lon0, lat0, X0, Y0, X1, Y1, 1)
     T = V.load(c)
     T = T.assign(X=R_ * np.radians(T.lon), Y=R_ * np.log(np.tan(np.pi / 4 + np.radians(T.lat) / 2)))
     T = T[T.X.between(X0, X1) & T.Y.between(Y0, Y1)].copy()
