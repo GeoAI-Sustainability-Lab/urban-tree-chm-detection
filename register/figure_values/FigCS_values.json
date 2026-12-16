@@ -3,44 +3,45 @@
   "city": "lyon",
   "rank": 0,
   "centre": [
-   4.8639601,
-   45.7844916
+   4.9155459,
+   45.7777227
   ],
   "box_epsg3857": [
-   541367.522688086,
-   5745820.622864602,
-   541539.600453514,
-   5745941.077300401
+   547110.038121208,
+   5744740.175739207,
+   547282.0949967193,
+   5744860.615552065
   ],
   "chm_image": "2019-09",
-  "n_trees": 37,
+  "n_trees": 25,
   "counts": [
-   "crown <4 m, 3 of 12",
-   "4 to <8 m, 8 of 12",
-   "\u22658 m, 13 of 13"
+   "crown <4 m, 4 of 11",
+   "4 to <8 m, 5 of 7",
+   "\u22658 m, 7 of 7"
   ],
-  "city_reference": "Whole city: 26%, 66% and 94%",
+  "city_reference": "Whole city: 32%, 68% and 94%",
   "selection": {
-   "score": 0.0257,
-   "centre_row": 42737,
-   "lon": 4.8639601,
-   "lat": 45.7844916,
+   "score": 0.0494,
+   "centre_row": 48479,
+   "lon": 4.9155459,
+   "lat": 45.7777227,
    "n": {
-    "crown<4": 12,
-    "crown4-8": 12,
-    "crown>=8": 13
+    "crown<4": 11,
+    "crown4-8": 7,
+    "crown>=8": 7
    },
    "det": {
-    "crown<4": 3,
-    "crown4-8": 8,
-    "crown>=8": 13
+    "crown<4": 4,
+    "crown4-8": 5,
+    "crown>=8": 7
    }
   },
   "orthophoto": {
-   "service": "ign",
+   "service": "ign2020",
    "zoom": 19,
-   "attribution": "IGN, BD ORTHO",
-   "licence": "Licence Ouverte 2.0"
+   "attribution": "IGN, BD ORTHO 2020",
+   "licence": "Licence Ouverte 2.0",
+   "year": 2020
   },
   "chm_v2": "https://dataforgood-fb-data.s3.amazonaws.com/forests/v2/global/dinov3_global_chm_v2_ml3/chm/1202203303.tif",
   "chm_v1": "https://dataforgood-fb-data.s3.amazonaws.com/forests/v1/alsgedi_global_v6_float/chm/120220330.tif",
