@@ -1,0 +1,100 @@
+{
+ "wellington": {
+  "city": "wellington",
+  "provider": "LINZ",
+  "product": "Wellington City LiDAR (2019–2020), 1 m DSM and DEM",
+  "licence": "CC BY 4.0",
+  "acq_start": "2019-03-20",
+  "acq_end": "2020-03-14",
+  "acq_source": "LINZ STAC collection temporal extent (NZ local dates)",
+  "leafoff_als": false,
+  "chm_acq_main": "2019-11"
+ },
+ "christchurch": {
+  "city": "christchurch",
+  "provider": "LINZ",
+  "product": "Canterbury – Christchurch and Ashley River LiDAR (2018–2019), 1 m DSM and DEM",
+  "licence": "CC BY 4.0",
+  "acq_start": "2018-07-20",
+  "acq_end": "2019-03-01",
+  "acq_source": "LINZ STAC collection temporal extent (NZ local dates)",
+  "leafoff_als": false,
+  "chm_acq_main": "2019-11"
+ },
+ "camden2018": {
+  "city": "camden",
+  "provider": "Environment Agency",
+  "product": "National LIDAR Programme 2018, 1 m first-return DSM and DTM",
+  "licence": "Open Government Licence",
+  "acq_start": "2017-12-07",
+  "acq_end": "2018-01-24",
+  "acq_source": "survey dates in the tile file names",
+  "leafoff_als": true,
+  "chm_acq_main": "2019-09"
+ },
+ "camden2020": {
+  "city": "camden",
+  "provider": "Environment Agency",
+  "product": "National LIDAR Programme 2020, 1 m first-return DSM and DTM",
+  "licence": "Open Government Licence",
+  "acq_start": "2020-12-12",
+  "acq_end": "2020-12-12",
+  "acq_source": "survey dates in the tile file names",
+  "leafoff_als": true,
+  "chm_acq_main": "2019-09"
+ },
+ "amsterdam": {
+  "city": "amsterdam",
+  "provider": "Rijkswaterstaat / PDOK",
+  "product": "AHN4, 0.5 m DSM and DTM",
+  "licence": "CC0 1.0",
+  "acq_start": "2020-04-04",
+  "acq_end": "2020-04-06",
+  "acq_source": "GPS time of the first point of three AHN4 point-cloud sub-tiles per map sheet",
+  "leafoff_als": false,
+  "chm_acq_main": "2019-09"
+ },
+ "paris": {
+  "city": "paris",
+  "provider": "IGN",
+  "product": "LiDAR HD, 0.5 m MNH",
+  "licence": "Licence Ouverte 2.0",
+  "acq_start": "2023-03-01",
+  "acq_end": "2023-03-03",
+  "acq_source": "IGN LiDAR HD WFS tile metadata",
+  "leafoff_als": true,
+  "chm_acq_main": "2019-09"
+ },
+ "lyon": {
+  "city": "lyon",
+  "provider": "IGN",
+  "product": "LiDAR HD, 0.5 m MNH",
+  "licence": "Licence Ouverte 2.0",
+  "acq_start": "2021-04-14",
+  "acq_end": "2023-02-10",
+  "acq_source": "IGN LiDAR HD WFS tile metadata",
+  "leafoff_als": false,
+  "chm_acq_main": "2019-09"
+ },
+ "bordeaux": {
+  "city": "bordeaux",
+  "provider": "IGN",
+  "product": "LiDAR HD, 0.5 m MNH",
+  "licence": "Licence Ouverte 2.0",
+  "acq_start": "2023-07-20",
+  "acq_end": "2023-09-15",
+  "acq_source": "IGN LiDAR HD WFS tile metadata",
+  "leafoff_als": false,
+  "chm_acq_main": "2019-02"
+ },
+ "lacounty": {
+  "city": "lacounty",
+  "provider": "USGS",
+  "product": "3DEP USGS_LPC_CA_LosAngeles_2016, height above ground 2 m (Planetary Computer)",
+  "licence": "public domain",
+  "acq_start": "2016",
+  "acq_end": "2016",
+  "leafoff_als": false,
+  "chm_acq_main": "2020-03"
+ }
+}
