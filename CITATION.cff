@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the Zenodo record of this repository."
+title: "urban-tree-chm-detection: tree-level benchmark of global 1 m canopy height maps from vision foundation models in 25 cities"
+version: 1.0.0
+date-released: 2026-12-16
+license: MIT
+repository-code: "https://github.com/GeoAI-Sustainability-Lab/urban-tree-chm-detection"
+authors:
+  - family-names: Hsu
+    given-names: Yu-Chun
+    orcid: "https://orcid.org/0000-0002-6616-6906"
+    affiliation: "Department of Forestry, National Chung Hsing University, Taichung, Taiwan"
+keywords:
+  - canopy height model
+  - vision foundation model
+  - urban forest
+  - tree inventory
+  - accuracy assessment
+  - crown diameter
+  - airborne laser scanning
+  - street-level imagery

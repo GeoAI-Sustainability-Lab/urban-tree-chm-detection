@@ -1,0 +1,13 @@
+name: urban-tree-chm-detection
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - numpy>=1.26
+  - pandas>=2.1
+  - scikit-learn>=1.4
+  - scipy>=1.11
+  - pytest>=8
+  - pip
+  - pip:
+      - -e .
