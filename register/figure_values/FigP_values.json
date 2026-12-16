@@ -1,0 +1,80 @@
+{
+ "taipei_shadow": {
+  "tree": 13,
+  "lon": 121.5369943321392,
+  "lat": 25.046817766858545,
+  "height_m": 13.7,
+  "chm_v2_window_max": 0.0,
+  "chip_pixel_ground_m": 1.082,
+  "chip_pixels": 57,
+  "photos": [
+   "013_main_638653158404240.jpg"
+  ],
+  "captured": [
+   "2023-08-19"
+  ],
+  "creators": [
+   "hcyen"
+  ]
+ },
+ "dublin_leafoff": {
+  "tree": 17,
+  "lon": -6.2858225,
+  "lat": 53.3744932,
+  "height_m": 7.5,
+  "chm_v2_window_max": 1.0,
+  "chip_pixel_ground_m": 0.713,
+  "chip_pixels": 87,
+  "photos": [
+   "017_main_200319295910176.jpg",
+   "017_pair_1453372399174870.jpg"
+  ],
+  "captured": [
+   "2023-01-16",
+   "2025-06-05"
+  ],
+  "creators": [
+   "yannakis",
+   "yannakis"
+  ]
+ },
+ "tokyo_leafoff": {
+  "tree": 4,
+  "lon": 139.722011,
+  "lat": 35.718206,
+  "height_m": 8.0,
+  "chm_v2_window_max": 0.0,
+  "chip_pixel_ground_m": 0.97,
+  "chip_pixels": 63,
+  "photos": [
+   "004_main_510908600083080.jpg",
+   "004_pair_720451730568998.jpg"
+  ],
+  "captured": [
+   "2019-02-23",
+   "2025-06-18"
+  ],
+  "creators": [
+   "lvl5",
+   "mzaki"
+  ]
+ },
+ "lacounty_lidar": {
+  "tree": 1,
+  "lon": -118.5819406,
+  "lat": 34.3837034,
+  "height_m": 14.33,
+  "chm_v2_window_max": 0.0,
+  "chip_pixel_ground_m": 0.986,
+  "chip_pixels": 63,
+  "photos": [
+   "001_main_755500165146744.jpg"
+  ],
+  "captured": [
+   "2017-08-18"
+  ],
+  "creators": [
+   "mly_la"
+  ]
+ }
+}

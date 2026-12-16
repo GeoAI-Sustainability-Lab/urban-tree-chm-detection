@@ -1,0 +1,192 @@
+{
+ "a": {
+  "city": "lyon",
+  "rank": 0,
+  "centre": [
+   4.8639601,
+   45.7844916
+  ],
+  "box_epsg3857": [
+   541367.522688086,
+   5745820.622864602,
+   541539.600453514,
+   5745941.077300401
+  ],
+  "chm_image": "2019-09",
+  "n_trees": 37,
+  "counts": [
+   "crown <4 m, 3 of 12",
+   "4 to <8 m, 8 of 12",
+   "\u22658 m, 13 of 13"
+  ],
+  "city_reference": "Whole city: 26%, 66% and 94%",
+  "selection": {
+   "score": 0.0257,
+   "centre_row": 42737,
+   "lon": 4.8639601,
+   "lat": 45.7844916,
+   "n": {
+    "crown<4": 12,
+    "crown4-8": 12,
+    "crown>=8": 13
+   },
+   "det": {
+    "crown<4": 3,
+    "crown4-8": 8,
+    "crown>=8": 13
+   }
+  },
+  "orthophoto": {
+   "service": "ign",
+   "zoom": 19,
+   "attribution": "IGN, BD ORTHO",
+   "licence": "Licence Ouverte 2.0"
+  },
+  "chm_v2": "https://dataforgood-fb-data.s3.amazonaws.com/forests/v2/global/dinov3_global_chm_v2_ml3/chm/1202203303.tif",
+  "chm_v1": "https://dataforgood-fb-data.s3.amazonaws.com/forests/v1/alsgedi_global_v6_float/chm/120220330.tif",
+  "sun_azimuth": null
+ },
+ "b": {
+  "city": "lacounty",
+  "rank": 0,
+  "centre": [
+   -118.1062654,
+   34.1887306
+  ],
+  "box_epsg3857": [
+   -13147601.85845159,
+   4054121.400564249,
+   -13147456.789194856,
+   4054222.9490439636
+  ],
+  "chm_image": "2020-02",
+  "n_trees": 33,
+  "counts": [
+   "palms \u226512 m, 8 of 14",
+   "other trees \u226512 m, 6 of 6"
+  ],
+  "city_reference": "Whole county: 56% and 96%",
+  "selection": {
+   "score": 0.0264,
+   "centre_row": 11201,
+   "lon": -118.1062654,
+   "lat": 34.1887306,
+   "n": {
+    "palm>=12": 14,
+    "other>=12": 6
+   },
+   "det": {
+    "palm>=12": 8,
+    "other>=12": 6
+   }
+  },
+  "orthophoto": {
+   "service": "naip_pc",
+   "attribution": "USDA NAIP, via Microsoft Planetary Computer",
+   "licence": "public domain (USDA NAIP)",
+   "items": [
+    {
+     "id": "ca_m_3411856_nw_11_060_20200501",
+     "datetime": "2020-05-01T00:00:00Z",
+     "gsd": 0.6
+    },
+    {
+     "id": "ca_m_3411856_sw_11_060_20200505",
+     "datetime": "2020-05-05T00:00:00Z",
+     "gsd": 0.6
+    }
+   ]
+  },
+  "chm_v2": "https://dataforgood-fb-data.s3.amazonaws.com/forests/v2/global/dinov3_global_chm_v2_ml3/chm/0230132000.tif",
+  "chm_v1": "https://dataforgood-fb-data.s3.amazonaws.com/forests/v1/alsgedi_global_v6_float/chm/023013200.tif",
+  "sun_azimuth": null
+ },
+ "c": {
+  "city": "tokyo",
+  "rank": 0,
+  "centre": [
+   139.405854,
+   35.701192
+  ],
+  "box_epsg3857": [
+   15518514.795751393,
+   4259531.645189221,
+   15518662.566011485,
+   4259635.084371285
+  ],
+  "chm_image": "2020-02",
+  "n_trees": 27,
+  "counts": [
+   "deciduous \u22658 m, 5 of 17",
+   "evergreen \u22658 m, 9 of 10"
+  ],
+  "city_reference": "Same image, whole city: 28% and 66%",
+  "selection": {
+   "score": 0.1292,
+   "centre_row": 197812,
+   "lon": 139.405854,
+   "lat": 35.701192,
+   "n": {
+    "deciduous>=8": 17,
+    "evergreen>=8": 10
+   },
+   "det": {
+    "deciduous>=8": 5,
+    "evergreen>=8": 9
+   }
+  },
+  "orthophoto": {
+   "service": "gsi",
+   "zoom": 18,
+   "attribution": "\u56fd\u571f\u5730\u7406\u9662 \u5168\u56fd\u6700\u65b0\u5199\u771f\uff08\u30b7\u30fc\u30e0\u30ec\u30b9\uff09",
+   "licence": "\u56fd\u571f\u5730\u7406\u9662\u30b3\u30f3\u30c6\u30f3\u30c4\u5229\u7528\u898f\u7d04\uff08\u51fa\u5178\u660e\u793a\uff09"
+  },
+  "chm_v2": "https://dataforgood-fb-data.s3.amazonaws.com/forests/v2/global/dinov3_global_chm_v2_ml3/chm/1330021122.tif",
+  "chm_v1": "https://dataforgood-fb-data.s3.amazonaws.com/forests/v1/alsgedi_global_v6_float/chm/133002112.tif",
+  "sun_azimuth": null
+ },
+ "d": {
+  "city": "taipei",
+  "rank": 0,
+  "centre": [
+   121.56695025618161,
+   25.054304639999938
+  ],
+  "box_epsg3857": [
+   13532704.767832326,
+   2882369.838810981,
+   13532837.231786383,
+   2882462.5635788213
+  ],
+  "chm_image": "2018-03",
+  "n_trees": 35,
+  "counts": [
+   "flagged \u22658 m, 7 of 19",
+   "not flagged \u22658 m, 13 of 16"
+  ],
+  "city_reference": "Whole city: 37% and 82%",
+  "selection": {
+   "score": 0.0035,
+   "centre_row": 71096,
+   "lon": 121.56695025618161,
+   "lat": 25.054304639999938,
+   "n": {
+    "sun-side>=8": 19,
+    "no flag>=8": 16
+   },
+   "det": {
+    "sun-side>=8": 7,
+    "no flag>=8": 13
+   }
+  },
+  "orthophoto": {
+   "service": "nlsc",
+   "zoom": 19,
+   "attribution": "\u5167\u653f\u90e8\u570b\u571f\u6e2c\u7e6a\u4e2d\u5fc3 \u6b63\u5c04\u5f71\u50cf\uff08\u901a\u7528\u7248\uff09",
+   "licence": "\u653f\u5e9c\u8cc7\u6599\u958b\u653e\u6388\u6b0a\u689d\u6b3e\uff0d\u7b2c 1 \u7248\uff08OGDL-Taiwan-1.0\uff09"
+  },
+  "chm_v2": "https://dataforgood-fb-data.s3.amazonaws.com/forests/v2/global/dinov3_global_chm_v2_ml3/chm/1321231221.tif",
+  "chm_v1": "https://dataforgood-fb-data.s3.amazonaws.com/forests/v1/alsgedi_global_v6_float/chm/132123122.tif",
+  "sun_azimuth": 137.8793387250272
+ }
+}
