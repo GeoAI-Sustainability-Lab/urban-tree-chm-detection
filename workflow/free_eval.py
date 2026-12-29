@@ -3,14 +3,15 @@
 (2) Effect of the training cities and of the co-registration in the 31 further cities with the final ten inputs: 25 or 55 training cities, released or co-registered position.
 (3) Everything from the 25 benchmark cities (offsets, model, threshold) and windows from the grid, applied to the 31 further cities.
 Writes free_eval.json, free_eval.pkl (scores) and free_eval.log. usage: free_eval.py [seed]"""
-import sys, os, json, pickle, numpy as np, pandas as pd, warnings; warnings.filterwarnings('ignore'); sys.path[:0] = ['workflow', 'workflow']
+import sys, os, json, pickle, numpy as np, pandas as pd, warnings; warnings.filterwarnings('ignore')
 from design56c import *; from height56c import HeightV; from scipy.stats import wilcoxon
-CS = 'work'; O51 = f'{CS}/validation'; S = sys.argv[1] if len(sys.argv) > 1 else '51'; g = np.linspace(.05, .97, 185)
+O51 = 'work/validation'; S = sys.argv[1] if len(sys.argv) > 1 else '51'; g = np.linspace(.05, .97, 185)
 T = pd.read_pickle(f'{OUT}/table56c.pkl'); t = json.load(open(f'{OUT}/threshold56c.json'))['t']; cc, y = T.city.values, T.tree.values.astype(int); cities = np.unique(cc); C = alscities(T); P, E = labels(T); big = ((T.tree == 1) & (T.h >= 8)).values; em = (T.tree == 0).values; use = em | big; bench = sorted(T.city[T.set == 'benchmark'].unique()); fur = [c for c in cities if c not in bench]; f = open(f'{O51}/free_eval_{S}.log', 'w'); p = lambda *a: print(*a, file=f, flush=True); J = {}; m0 = (T.m5raw >= 2).values
 def replace(folder, cols, cs, sfx=''):
+    """table of the positions with other values of the inputs cols; take() checks city, number, identifier and coordinates of the positions"""
     X = T.copy()
     for c in cs:
-        i = np.where(cc == c)[0]; R = pd.read_pickle(f'{O51}/{folder}/{c}{sfx}.pkl').iloc[rows(c, T)]; assert len(R) == len(i)
+        i = np.where(cc == c)[0]; R = take(pd.read_pickle(f'{O51}/{folder}/{c}{sfx}.pkl'), T, c)
         for k in cols: X.loc[i, k] = R[k].values
     return X
 def show(h, nm, base=m0, score=None, base_score=None, cs=cities):

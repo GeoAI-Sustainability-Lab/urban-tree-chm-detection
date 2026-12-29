@@ -1,11 +1,13 @@
 # -*- coding: utf-8 -*-
-"""Second development stage on all 56 cities (every city left out in turn): additive model on all positions (D1), union with CHM v2 (D2), additive model for the positions where CHM v2 shows less than 2 m, joined with CHM v2 (D3)."""
-import sys, os, numpy as np, pandas as pd, warnings; warnings.filterwarnings('ignore'); sys.path[:0] = ['workflow', 'workflow']
-from model import Fusion, TERMS, weights; from sklearn.metrics import roc_auc_score; from joblib import Parallel, delayed
-CS = 'work'; OUT = f'{CS}/fusion'
-NOALS = ['pittsburgh', 'riverside', 'lasvegas', 'plano', 'batonrouge', 'tallahassee', 'wuerzburg']      # height above ground of the 3DEP product is not zero on roads (US cities); surface model from image matching (Wuerzburg)
+"""Table of the sampled positions of the 56 cities with the inputs at the released position of the map (table56.pkl), and the functions of the leave-one-city-out evaluation: prediction of every city by a model without it, labels checked with laser scanning, detection and false positive rate for a range of thresholds."""
+import sys, os, numpy as np, pandas as pd, warnings; warnings.filterwarnings('ignore')
+import inventory; from model import Fusion, TERMS, weights; from sklearn.metrics import roc_auc_score; from joblib import Parallel, delayed
+OUT = 'work/fusion'
+NOALS = ['lacounty', 'pittsburgh', 'riverside', 'lasvegas', 'plano', 'batonrouge', 'tallahassee', 'wuerzburg']      # height above ground of the 3DEP product is not zero on roads (US cities); surface model from image matching (Wuerzburg)
+COLUMNS = ['city', 'tree', 'h', 'w', 'lon', 'lat'] + TERMS + ['als25', 'als4']
 def table():
-    a, b = pd.read_pickle(f'{OUT}/final_table.pkl'), pd.read_pickle(f'{OUT}/new_table.pkl'); c = ['city', 'tree', 'h', 'w', 'lon', 'lat'] + TERMS + ['als25', 'als4', 'score']; a, b = a[c].assign(set='benchmark'), b[c].assign(set='further'); T = pd.concat([a, b], ignore_index=True); T.loc[T.city.isin(NOALS), ['als25', 'als4']] = np.nan; return T
+    """all sampled positions, city by city in the order of inventory.CITIES"""
+    T = pd.concat([pd.read_pickle(f'{OUT}/new/pos_{c}.pkl')[COLUMNS].assign(set='benchmark' if c in inventory.BENCHMARK else 'further') for c in inventory.CITIES], ignore_index=True); T.loc[T.city.isin(NOALS), ['als25', 'als4']] = np.nan; return T
 def fitloco(T, use, terms=TERMS, C=0.05, train=None, cities=None):
     """scores of the positions 'use' of every city from a model without this city"""
     cc, y = T.city.values, T.tree.values.astype(int); tr = use & ((T.tree == 0) | (T.h >= 8)).values & (train if train is not None else True)
@@ -22,9 +24,4 @@ def report(T, s, nm, p, C, g=np.linspace(.05, .97, 185)):
     R = pd.DataFrame(R).set_index('city'); p(f"{nm}: t {g[k]:.3f} ALS ({len(C)}) found/false {100 * d.mean(0)[k]:.1f}/{100 * e.mean(0)[k]:.1f} J {100 * J[k]:.1f} (CHM v2 >= 2 m {100 * d2.mean(0)[1]:.1f}/{100 * e2.mean(0)[1]:.1f}, >= 1 m {100 * d2.mean(0)[0]:.1f}/{100 * e2.mean(0)[0]:.1f}); at the false rate of >= 2 m {at(e2.mean(0)[1])}, of >= 1 m {at(e2.mean(0)[0])}")
     for st in ('benchmark', 'further'): r = R[R.set == st]; p(f"   {st}: detection mean {100 * r.d2.mean():.1f} -> {100 * r.df.mean():.1f} median {100 * r.d2.median():.1f} -> {100 * r.df.median():.1f}, better in {(r.df > r.d2).sum()} of {len(r)}, worst change {100 * (r.df - r.d2).min():.1f} ({(r.df - r.d2).idxmin()}); empty positions {100 * r.e2.mean():.1f} -> {100 * r.ef.mean():.1f}; AUC mean {100 * r.auc2.mean():.1f} -> {100 * r.auc.mean():.1f}, better in {(r.auc > r.auc2).sum()}")
     return R, g[k]
-if __name__ == '__main__':
-    T = table(); f = open(f'{OUT}/design56.log', 'w'); p = lambda *a: print(*a, file=f, flush=True); C = alscities(T); p('ALS cities', C); allp = np.ones(len(T), bool); res = {}
-    s0 = T.score.values.astype(float); report(T, s0, 'frozen first version (25 training cities; benchmark cities left out)', p, C)
-    s1 = fitloco(T, allp); res['D1'] = s1; R, t1 = report(T, s1, 'D1 additive model, 55 training cities', p, C); p((100 * R[['d2', 'df', 'e2', 'ef', 'auc2', 'auc']]).round(0).astype(int).T.to_string())
-    u = np.where(T.m5 >= 2, 1.0, s1); res['D2'] = u; report(T, u, 'D2 union of CHM v2 and D1', p, C)
-    z = (T.m5 < 2).values; s3 = fitloco(T, z); u3 = np.where(z, s3, 1.0); res['D3'] = u3; R, t3 = report(T, u3, 'D3 additive model where CHM v2 shows none, joined with CHM v2', p, C); p((100 * R[['d2', 'df', 'e2', 'ef', 'auc2', 'auc']]).round(0).astype(int).T.to_string()); pd.to_pickle(res, f'{OUT}/design56.pkl'); print('done')
+if __name__ == '__main__': T = table(); T.to_pickle(f'{OUT}/table56.pkl'); print(len(T), 'positions in', T.city.nunique(), 'cities; trees', int((T.tree == 1).sum()), 'empty', int((T.tree == 0).sum()), '; cities with labels checked by laser scanning', len(alscities(T)))

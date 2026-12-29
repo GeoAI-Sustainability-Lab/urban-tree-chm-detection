@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Displacement of CHM v2 in every window of the 56 cities: normalised cross-correlation of the map with the annual NDVI composite and with building footprints for shifts of up to 24 pixels, and of the composite with the ALS canopy (16 cities)."""
-import sys, os, pickle, numpy as np, pandas as pd, shapely, cv2; sys.path[:0] = ['workflow', 'workflow']
+import sys, os, pickle, numpy as np, pandas as pd, shapely, cv2
 import fusionlib as F, feat; from coreg_dev import setup, OUT; from newcity2 import acquisition; from rasterio.features import rasterize; from rasterio.transform import from_origin
 R0, RES = F.R0, F.RES; M, S, H = 24, 512, 128
 def one(c, O, near, folder, i):

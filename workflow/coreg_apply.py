@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Co-registration of CHM v2 (version of the final method): displacement of every image date of a city as the mean of two estimates, each minus its own constant sunward offset (median difference from ALS in the 16 ALS cities, the
 city itself left out): (1) correlation of the map with building footprints, (2) with the annual NDVI composite. The same constant for the composite itself. Writes displacement.pkl and the inputs at the displaced positions."""
-import sys, os, glob, pickle, numpy as np, pandas as pd; sys.path[:0] = ['workflow', 'workflow']
+import sys, os, glob, pickle, numpy as np, pandas as pd
 from coreg_fit import peak, mean, groups, OUT
 AGREE = 8.0      # m: the two estimates of an image date must agree, otherwise the map keeps its released position
 def estimates(mn=3):

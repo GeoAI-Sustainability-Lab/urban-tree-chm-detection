@@ -4,13 +4,13 @@ Composites: ESA WorldCover annual composites of 2020 (v100) and 2021 (v200), 10 
 Sentinel-1 VV and VH (uint16, 0 = no data). Points take the bilinear value of the 10 m grid and the mean over a square of 30 m around the point."""
 import os, sys, math, time, threading, warnings
 if os.environ.get('SSL_CERT_FILE'): os.environ.setdefault('GDAL_CURL_CA_BUNDLE', os.environ['SSL_CERT_FILE'])   # certificates of this workspace
-os.environ.setdefault('GDAL_HTTP_MAX_RETRY', '4'); os.environ.setdefault('GDAL_HTTP_RETRY_DELAY', '1'); os.environ.setdefault('CPL_VSIL_CURL_ALLOWED_EXTENSIONS', '.tif')
+os.environ.setdefault('GDAL_HTTP_MAX_RETRY', '4'); os.environ.setdefault('GDAL_HTTP_RETRY_DELAY', '1'); os.environ.setdefault('CPL_VSIL_CURL_ALLOWED_EXTENSIONS', '.tif,.tiff')
 from concurrent.futures import ThreadPoolExecutor
-import numpy as np, pandas as pd, rasterio, fsspec, shapely
+import numpy as np, pandas as pd, rasterio
 from rasterio.windows import Window
 warnings.filterwarnings('ignore'); os.environ['GDAL_DISABLE_READDIR_ON_OPEN'] = 'EMPTY_DIR'
 R0 = 20037508.342789244; RES = 2 * R0 / 2**25; N10 = 12000
-FS = fsspec.filesystem('https', client_kwargs={'trust_env': True}); LOC = threading.local(); POOL = ThreadPoolExecutor(12)   # lives as long as the process: no file is closed in a finished thread
+LOC = threading.local(); POOL = ThreadPoolExecutor(12)   # lives as long as the process: no file is closed in a finished thread
 def ds(url):
     c = LOC.__dict__.setdefault('c', {})
     if url not in c:
@@ -63,13 +63,5 @@ def composites(lon, lat, years=(2020, 2021), step=0.04):
     for k, R in POOL.map(one, range(len(u))):
         for c, v in R.items(): F[c][k] = v
     return pd.DataFrame(F)
-def cast_shadow(M, el, az, B, H, coslat):
-    """M: positions (Web Mercator, m); el, az: solar elevation and azimuth (degrees); B: building polygons (Web Mercator); H: heights (m).
-    1 where the line from the position towards the sun crosses a building whose shadow reaches the position (ground level, at most 150 m)."""
-    n = len(M); L = np.minimum(150.0, np.nanmax(H) / np.tan(np.radians(np.clip(el, 3, 89)))) / coslat; e = np.c_[M[:, 0] + L * np.sin(np.radians(az)), M[:, 1] + L * np.cos(np.radians(az))]; ray = shapely.linestrings(np.stack([M, e], 1)); tr = shapely.STRtree(B); out = np.zeros(n, np.int8); P = shapely.points(M)
-    for a in range(0, n, 100000):
-        i, j = tr.query(ray[a:a + 100000], predicate='intersects'); i = i + a
-        if len(i): d = shapely.distance(P[i], shapely.intersection(ray[i], B[j])) * coslat; hit = (d * np.tan(np.radians(el[i])) <= H[j]) & (d > 0.01); np.maximum.at(out, i[hit], 1)
-    return out
 def merc(lon, lat): return np.c_[np.radians(lon) * 6378137.0, np.log(np.tan(np.pi / 4 + np.radians(lat) / 2)) * 6378137.0]
 def lonlat(x, y): return np.degrees(np.asarray(x) / 6378137.0), np.degrees(2 * np.arctan(np.exp(np.asarray(y) / 6378137.0)) - np.pi / 2)

@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """How many training cities the fusion needs: random sets of n cities (at least one with ALS), threshold from the ALS cities of the set, applied to all other cities."""
-import sys, numpy as np, pandas as pd; sys.path[:0] = ['workflow', 'workflow']
+import sys, numpy as np, pandas as pd
 from design56c import *
 T = pd.read_pickle(f'{OUT}/table56c.pkl'); cc, y = T.city.values, T.tree.values.astype(int); use = ((T.tree == 0) | (T.h >= 8)).values; big = ((T.tree == 1) & (T.h >= 8)).values; P, E = labels(T); C = alscities(T); cities = np.unique(cc); m, m0 = T.m5.values, T.m5raw.values; g = np.linspace(.05, .97, 185); idx = {c: np.where(cc == c)[0] for c in cities}
 base = {c: ((m0[idx[c]][big[idx[c]]] >= 2).mean(), roc_auc_score(np.r_[np.ones(big[idx[c]].sum()), np.zeros((y[idx[c]] == 0).sum())], np.r_[m0[idx[c]][big[idx[c]]], m0[idx[c]][y[idx[c]] == 0]]), (m[idx[c]][big[idx[c]]] >= 2).mean()) for c in cities}

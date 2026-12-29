@@ -3,9 +3,9 @@
 For every group left out, the inputs, the position of the map (released or co-registered), the form of the terms, the penalty and the threshold are chosen by cross-validation among the other seven groups
 (largest mean of found minus false over their ALS cities); the chosen design is fitted on the seven groups and applied to the group left out. Models are fitted once for every pair of groups left out.
 Writes nested.pkl (scores of the outer models, inner curves, choices) and nested.log."""
-import sys, os, json, pickle, itertools, time, numpy as np, pandas as pd, warnings; warnings.filterwarnings('ignore'); sys.path[:0] = ['workflow', 'workflow']
+import sys, os, json, pickle, itertools, time, numpy as np, pandas as pd, warnings; warnings.filterwarnings('ignore')
 from design56c import *; from sklearn.linear_model import LogisticRegression; from sklearn.preprocessing import StandardScaler
-CS = 'work'; O51 = f'{CS}/validation'; CH, ND, BU = ['m5', 'm9', 'c10', 'c30'], ['p90', 'p50', 'p10', 'p50m'], ['b10', 'b30']
+CS = 'work'; O51 = f'{CS}/validation'; os.makedirs(O51, exist_ok=True); CH, ND, BU = ['m5', 'm9', 'c10', 'c30'], ['p90', 'p50', 'p10', 'p50m'], ['b10', 'b30']
 class Linear:
     def __init__(self, terms, C): self.t, self.C = terms, C
     def fit(self, X, y, w): self.med = X[self.t].median(); Z = X[self.t].fillna(self.med).values.astype(float); self.sc = StandardScaler().fit(Z); self.lr = LogisticRegression(C=self.C, max_iter=500).fit(self.sc.transform(Z), y, sample_weight=w); return self

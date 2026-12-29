@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Displacement per image date from the windows of the regular grid (coreg_free.py), with constant offsets of the other ALS cities, against the main analysis (windows around inventoried trees) and against ALS.
 Writes disp_free.pkl (offsets of all other ALS cities) and disp_bench.pkl (offsets of the benchmark ALS cities only; windows around the inventory in the benchmark cities, grid windows in the further cities), free_disp.json and free_disp.log."""
-import sys, os, json, pickle, numpy as np, pandas as pd; sys.path[:0] = ['workflow', 'workflow']
+import sys, os, json, pickle, numpy as np, pandas as pd
 from coreg_fit import peak, mean, OUT; from coreg_apply import constants, AGREE; from scipy.stats import wilcoxon
 CS = 'work'; O51 = f'{CS}/validation'; SEED = int(sys.argv[1]) if len(sys.argv) > 1 else 51
 def est(q, c, mn=3):

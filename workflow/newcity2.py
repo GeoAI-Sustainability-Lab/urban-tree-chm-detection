@@ -1,17 +1,15 @@
 # -*- coding: utf-8 -*-
-"""Stage 2 of a new city: kerbside positions in the 64 windows (same rule and code as in the study cities), acquisition date of the CHM image, inputs of the fusion, building shadow, ALS height."""
-import os, sys, math, time, pickle, json, numpy as np, pandas as pd, shapely, requests
-sys.path[:0] = ['workflow', 'workflow']
-CS = 'work'; N = f'{CS}/fusion/new'
-import fusionlib as F, feat
+"""Sampled positions of a city in its windows: inventoried trees along streets and empty kerbside positions, inputs of the fusion at the released position of the map, image date, largest laser scanning height around the position.
+Reads work/fusion/new/s1_<city>.pkl and work/als/<city>_<window>.npy, writes work/fusion/new/pos_<city>.pkl. usage: newcity2.py <city>"""
+import os, sys, time, pickle, json, numpy as np, pandas as pd, shapely, requests
+import fusionlib as F, feat, inventory; from newcity import by_cell
 from scipy.spatial import cKDTree
 from scipy import ndimage as ndi
-from solarpos import solar_position
 from rasterio.features import rasterize
 from rasterio.transform import from_origin
-RES, R0 = F.RES, F.R0
+N = 'work/fusion/new'; ALS = 'work/als'; RES, R0 = F.RES, F.R0
 def positions(d, O, streets, lat, seed=5, nneg=120):
-    """fusion.positions of the trial without the raster part: trees of 1 to 40 m within 40 m of a street, and points moved along the street of a tree at its distance and side, at least 12 m from every inventoried tree"""
+    """trees of 1 to 40 m within 40 m of a street, and points moved along the street of a tree at its distance and side, at least 12 m from every inventoried tree"""
     g = RES * np.cos(np.radians(lat)); M = F.merc(d.lon.values, d.lat.values); gx, gy = (M[:, 0] + R0) / RES, (R0 - M[:, 1]) / RES; K = cKDTree(np.c_[gx, gy]); G = shapely.transform(shapely.from_wkb(streets), lambda q: F.merc(q[:, 0], q[:, 1])); tr = shapely.STRtree(G); rng = np.random.default_rng(seed); h = d.h.fillna(-1).values; R = []
     for i in range(len(O)):
         c0, r0 = int(O[i][0]), int(O[i][1]); k = np.where((gx >= c0 + 6) & (gx < c0 + 250) & (gy >= r0 + 6) & (gy < r0 + 250))[0]
@@ -46,11 +44,11 @@ def als_at(D, O, c, G, folder):
         if not os.path.exists(p): continue
         A = np.load(p).astype(np.float32); T = from_origin(O[i, 0] * RES - R0, R0 - O[i, 1] * RES, RES / 2, RES / 2); k = tr.query(shapely.box(T.c, T.f - 256 * RES, T.c + 256 * RES, T.f)); m = rasterize([(z, 1) for z in shapely.buffer(G[k], 1.0 / np.cos(np.radians(lat)))], out_shape=A.shape, transform=T, fill=0, dtype='uint8').astype(bool) if len(k) else np.zeros(A.shape, bool); V = np.where(m, 0, np.nan_to_num(np.where((A > -5) & (A < 80), A, np.nan))); q = np.where(D.w.values == i)[0]; X, Y = (D.px.values[q] * 2).astype(int).clip(0, 511), (D.py.values[q] * 2).astype(int).clip(0, 511); ok = np.isfinite(A[Y, X]); A25[q] = np.where(ok, ndi.maximum_filter(V, footprint=disk(2.5 / g))[Y, X], np.nan); A4[q] = np.where(ok, ndi.maximum_filter(V, footprint=disk(4 / g))[Y, X], np.nan)
     return A25, A4
+def latitude(c, O, d):
+    """latitude that turns metres on the ground into map units: middle of the windows (benchmark cities), median of the trees (further cities)"""
+    return float(F.lonlat(0, R0 - (O[:, 1].mean() + 128) * RES)[1]) if c in inventory.BENCHMARK else float(d.lat.median())
 def city(c):
-    t = time.time(); Z = pickle.load(open(f'{N}/s1_{c}.pkl', 'rb')); O = Z['origin']; d = Z['trees']; lat = float(d.lat.median()); D = positions(d, O, Z['streets'], lat); G = shapely.transform(shapely.from_wkb(Z['bld']), lambda a: F.merc(a[:, 0], a[:, 1])); tr = shapely.STRtree(G); lon, la = D.lon.values, D.lat.values; g = feat.ground(la)
-    M = feat.map_features(lon, la, g); B = feat.building_share(lon, la, g, lambda bx: G[tr.query(bx)]); A = feat.annual(lon, la); D = pd.concat([D, M, B, A], axis=1); D['acq'] = acquisition(lon, la); a4 = als_at(D, O, c, G, N); D['als25'], D['als4'] = a4
-    import pyproj; e = (32600 if lat >= 0 else 32700) + int((lon.mean() + 180) // 6) + 1; q = pyproj.Transformer.from_crs(4326, e, always_xy=True); GU = shapely.transform(shapely.from_wkb(Z['bld']), lambda a: np.c_[q.transform(a[:, 0], a[:, 1])]); PU = np.c_[q.transform(lon, la)]; H = np.where(np.isfinite(Z['height']), Z['height'], Z['floors'] * 3.2); has = np.isfinite(H); med = float(np.median(H[has])) if has.sum() > 20 else 8.0; cen = shapely.get_coordinates(shapely.centroid(GU))
-    if has.sum() > 50 and (~has).any(): nb = cKDTree(cen[has]).query_ball_point(cen[~has], 150.0); H[~has] = [np.median(H[has][i]) if len(i) >= 3 else med for i in nb]
-    H = np.clip(np.where(np.isfinite(H), H, med), 2, 300); k = shapely.area(GU) >= 20; el, az = solar_position(D.acq.dt.dayofyear.fillna(183).values, la, np.full(len(D), 10.5)); D['el'], D['az'] = el, az; D['shadow'] = F.cast_shadow(PU, el, az, GU[k], H[k], 1.0); D['city'] = c; D.to_pickle(f'{N}/pos_{c}.pkl')
-    return f"{c}: {int(((D.tree == 1) & (D.h >= 8)).sum())} trees >= 8 m, {int(((D.tree == 1) & (D.h < 8)).sum())} smaller, {int((D.tree == 0).sum())} empty; dates {D.acq.isna().mean():.2f} missing, {D.acq.dt.strftime('%Y-%m').value_counts().head(3).to_dict()}; no data {D.nodata.mean():.3f}; composites missing {D.p90.isna().mean():.3f}; ALS {np.isfinite(D.als4).mean():.2f}, trees with ALS {(D.als25[(D.tree == 1) & (D.h >= 8) & D.als25.notna()] >= 2).mean():.2f}, empty with ALS {(D.als4[(D.tree == 0) & D.als4.notna()] >= 2).mean():.2f}; {time.time() - t:.0f} s"
+    t = time.time(); Z = pickle.load(open(f'{N}/s1_{c}.pkl', 'rb')); O = Z['origin']; d = Z['trees']; D = positions(d, O, Z['streets'], latitude(c, O, d)); G = shapely.transform(shapely.from_wkb(by_cell(Z['bld'], D.lon, D.lat) if c in inventory.BENCHMARK else Z['bld']), lambda a: F.merc(a[:, 0], a[:, 1])); tr = shapely.STRtree(G); lon, la = D.lon.values, D.lat.values; g = feat.ground(la)
+    M = feat.map_features(lon, la, g); B = feat.building_share(lon, la, g, lambda bx: G[tr.query(bx)]); A = feat.annual(lon, la); D = pd.concat([D, M, B, A], axis=1); D['acq'] = acquisition(lon, la); D['als25'], D['als4'] = als_at(D, O, c, G, ALS); D['city'] = c; D.to_pickle(f'{N}/pos_{c}.pkl')
+    return f"{c}: {int(((D.tree == 1) & (D.h >= 8)).sum())} trees >= 8 m, {int(((D.tree == 1) & (D.h < 8)).sum())} smaller, {int((D.tree == 0).sum())} empty; dates {D.acq.isna().mean():.2f} missing; no data {D.nodata.mean():.3f}; composites missing {D.p90.isna().mean():.3f}; laser scanning {np.isfinite(D.als4).mean():.2f}; {time.time() - t:.0f} s"
 if __name__ == '__main__': print(city(sys.argv[1]), flush=True); sys.stdout.flush(); os._exit(0)

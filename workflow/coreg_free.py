@@ -4,24 +4,12 @@ Candidates: cells of a regular grid of 512 x 512 pixels over the rectangle that 
 For every image date the cells are taken in random order, and the first eight with a building share of 2 to 90% (public footprints) are kept. The same correlation surfaces as in coreg56.py are then computed for them.
 usage: coreg_free.py <city> [seed]"""
 import sys, os, time, pickle, numpy as np, pandas as pd, shapely
-os.environ.update(DATA_ROOT='data_root', MS_ROOT='data_root', RAW_ROOT='data_root/raw_inventories')
-sys.path[:0] = ['workflow', 'workflow', 'workflow']
-import fusionlib as F, feat, duckdb; from coreg56 import one; from newcity2 import acquisition; from concurrent.futures import ThreadPoolExecutor; from rasterio.features import rasterize; from rasterio.transform import from_origin
-CS = 'work'; MAIN = f'{CS}/fusion'; OUT = f'{CS}/validation/free'; os.makedirs(OUT, exist_ok=True); EXT = f'data_root/dl/overture_20261118'; BASE = 's3://overturemaps-us-west-2/release/2026-11-18.0'
+import fusionlib as F, feat, inventory; from coreg56 import one; from newcity import footprints, by_cell; from newcity2 import acquisition; from concurrent.futures import ThreadPoolExecutor; from rasterio.features import rasterize; from rasterio.transform import from_origin
+MAIN = 'work/fusion'; OUT = 'work/validation/free'; os.makedirs(OUT, exist_ok=True)
 WANT, BATCH, S, LO, HI, MAXTRY = 8, 24, 512, .02, .90, 6
-def boxes(P, pad=60.):
-    """boxes in degrees of the cells P (column and row of the upper left pixel) with a margin in metres"""
-    lo0, la1 = F.lonlat(P[:, 0] * F.RES - F.R0, F.R0 - P[:, 1] * F.RES); lo1, la0 = F.lonlat((P[:, 0] + S) * F.RES - F.R0, F.R0 - (P[:, 1] + S) * F.RES); p = pad / 111000.; q = p / np.cos(np.radians(la0)); return np.c_[lo0 - q, la0 - p, lo1 + q, la1 + p]
-def buildings(c, P):
-    """footprints that touch the cells P, Web Mercator; local extract for the benchmark cities, release files for the others"""
-    b = pd.DataFrame(boxes(P), columns=['a', 'b', 'c', 'd']); con = duckdb.connect(); con.execute('SET threads=8; SET enable_progress_bar=false')
-    if os.path.exists(f'{EXT}/{c}.parquet'):
-        con.execute('INSTALL spatial; LOAD spatial'); con.register('w', b); X0, Y0, X1, Y1 = b.a.min(), b.b.min(), b.c.max(), b.d.max()
-        d = con.execute(f"WITH s AS (SELECT wkb, ST_XMin(ST_GeomFromWKB(wkb)) x0, ST_XMax(ST_GeomFromWKB(wkb)) x1, ST_YMin(ST_GeomFromWKB(wkb)) y0, ST_YMax(ST_GeomFromWKB(wkb)) y1 FROM read_parquet('{EXT}/{c}.parquet')) SELECT wkb FROM s WHERE x0 <= {X1} AND x1 >= {X0} AND y0 <= {Y1} AND y1 >= {Y0} AND EXISTS (SELECT 1 FROM w WHERE s.x0 <= w.c AND s.x1 >= w.a AND s.y0 <= w.d AND s.y1 >= w.b)").df()
-    else:
-        con.execute("INSTALL httpfs; LOAD httpfs; SET s3_region='us-west-2'"); con.register('w', b); X0, Y0, X1, Y1 = b.a.min(), b.b.min(), b.c.max(), b.d.max()
-        d = con.execute(f"WITH s AS (SELECT geometry AS wkb, bbox FROM read_parquet('{BASE}/theme=buildings/type=building/*', hive_partitioning=1) WHERE bbox.xmin <= {X1} AND bbox.xmax >= {X0} AND bbox.ymin <= {Y1} AND bbox.ymax >= {Y0}) SELECT wkb FROM s WHERE EXISTS (SELECT 1 FROM w WHERE s.bbox.xmin <= w.c AND s.bbox.xmax >= w.a AND s.bbox.ymin <= w.d AND s.bbox.ymax >= w.b)").df()
-    con.close(); return shapely.transform(shapely.from_wkb([bytes(x) for x in d.wkb]), lambda a: F.merc(a[:, 0], a[:, 1])) if len(d) else np.array([], object)
+def buildings(P, D=None):
+    """footprints that touch the cells P (column and row of the upper left pixel), Web Mercator; D: inventoried trees of a benchmark city, whose footprints are those of the cells of 0.01 degree around the trees (newcity.by_cell)"""
+    b = footprints(P, 60., S); b = b if D is None else by_cell(b, D.lon, D.lat); return shapely.transform(shapely.from_wkb(b), lambda a: F.merc(a[:, 0], a[:, 1])) if len(b) else np.array([], object)
 def share(P, G):
     tr = shapely.STRtree(G) if len(G) else None; out = []
     for x, y in P:
@@ -29,12 +17,12 @@ def share(P, G):
     return np.array(out)
 def run(c, seed=51):
     t0 = time.time(); T = pd.read_pickle(f'{MAIN}/table56c.pkl'); T = T[T.city == c]; want = [d for d in T.date.astype(str).unique() if d not in ('NaT', 'nan', 'None')]; gx, gy = feat.pix(T.lon.values, T.lat.values)
-    X, Y = np.meshgrid(np.arange(int(gx.min()) // S, int(gx.max()) // S + 1) * S, np.arange(int(gy.min()) // S, int(gy.max()) // S + 1) * S); A = np.c_[X.ravel(), Y.ravel()]; lo, la = F.lonlat((A[:, 0] + S / 2) * F.RES - F.R0, F.R0 - (A[:, 1] + S / 2) * F.RES); d = acquisition(lo, la).dt.strftime('%Y-%m-%d').fillna('NaT').values
+    X, Y = np.meshgrid(np.arange(int(gx.min()) // S, int(gx.max()) // S + 1) * S, np.arange(int(gy.min()) // S, int(gy.max()) // S + 1) * S); A = np.c_[X.ravel(), Y.ravel()]; lo, la = F.lonlat((A[:, 0] + S / 2) * F.RES - F.R0, F.R0 - (A[:, 1] + S / 2) * F.RES); D = inventory.benchmark(c) if c in inventory.BENCHMARK else None; d = acquisition(lo, la).dt.strftime('%Y-%m-%d').fillna('NaT').values
     rng = np.random.default_rng(seed); order = {k: rng.permutation(np.where(d == k)[0]) for k in want}; got = {k: [] for k in want}; pos = {k: 0 for k in want}; tried = {k: 0 for k in want}; Gs = []
     for _ in range(MAXTRY):
         j = {k: order[k][pos[k]:pos[k] + BATCH] for k in want if len(got[k]) < WANT and pos[k] < len(order[k])}
         if not j: break
-        ix = np.concatenate(list(j.values())); G = buildings(c, A[ix]); sh = dict(zip(ix, share(A[ix], G))); Gs.append(G)
+        ix = np.concatenate(list(j.values())); G = buildings(A[ix], D); sh = dict(zip(ix, share(A[ix], G))); Gs.append(G)
         for k, v in j.items():
             pos[k] += len(v)
             for i in v:

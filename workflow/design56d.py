@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Inputs of the co-registered fusion left out singly or by group, and compact sets; every one of 56 cities left out."""
-import sys; sys.path[:0] = ['workflow', 'workflow']
+import sys
 from design56c import *
 CH, ND, BU = ['m5', 'm9', 'c10', 'c30'], ['p90', 'p50', 'p10', 'p50m'], ['b10', 'b30']
 SETS = {'NDVI only': ND, 'NDVI and buildings': ND + BU, 'CHM v2 only': CH, 'CHM v2 and NDVI': CH + ND, 'CHM v2 and buildings': CH + BU, **{f'without {k}': [t for t in T10 if t != k] for k in T10}}

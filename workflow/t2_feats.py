@@ -1,7 +1,6 @@
 # -*- coding: utf-8 -*-
 """T2, inputs: every fourth pixel (both directions) of the ALS windows of 16 cities; map as released and co-registered (displacement estimated without ALS), ten inputs, further context of the 1 m map, ALS label. usage: t2_feats.py <city> ..."""
 import sys, os, pickle, time, numpy as np, pandas as pd
-sys.path[:0] = ['workflow', 'workflow']
 import fusionlib as F, feat; from scipy import ndimage as ndi; from model import Fusion; from height56c import HeightV
 R0, RES = F.R0, F.RES; M = 64; OUT = 'work/fusion'; DST = 'work/canopy'
 def run(c, Q, D):

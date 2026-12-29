@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Displacement of the map per image date from the surfaces of coreg56.py: offset of the NDVI composite against ALS, error of the estimates without ALS, best combination."""
-import sys, os, glob, pickle, numpy as np, pandas as pd; sys.path[:0] = ['workflow', 'workflow']
+import sys, os, glob, pickle, numpy as np, pandas as pd
 OUT = 'work/fusion'; M = 24
 def peak(S):
     """position of the maximum with a parabola through its neighbours (pixels; x to the right, y downwards)"""

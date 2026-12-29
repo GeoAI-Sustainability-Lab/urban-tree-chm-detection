@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Alternatives to the additive fusion with the same co-registered inputs, every one of 56 cities left out: linear logistic regression, gradient-boosted trees; and the additive fusion with the map and the composite at their released positions. Writes alts56c.pkl and alts56c.log."""
-import sys, os, numpy as np, pandas as pd, warnings; warnings.filterwarnings('ignore'); sys.path[:0] = ['workflow', 'workflow']
+import sys, os, numpy as np, pandas as pd, warnings; warnings.filterwarnings('ignore')
 from design56c import *; from sklearn.ensemble import HistGradientBoostingClassifier; from sklearn.linear_model import LogisticRegression; from sklearn.preprocessing import StandardScaler; from sklearn.pipeline import make_pipeline
 if __name__ == '__main__':
     T = pd.read_pickle(f'{OUT}/table56c.pkl'); C = alscities(T); f = open(f'{OUT}/alts56c.log', 'w'); p = lambda *a: print(*a, file=f, flush=True); cc, y = T.city.values, T.tree.values.astype(int); tr = ((T.tree == 0) | (T.h >= 8)).values; res = {}; med = T.loc[tr, T10].median(); X = T[T10].fillna(med).values.astype(float)

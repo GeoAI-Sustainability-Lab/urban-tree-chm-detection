@@ -2,8 +2,8 @@
 """Height of the trees found by the fusion: additive ridge regression of the ALS height (largest non-building height within 2.5 m) on the ten inputs of the fusion, fitted on the inventoried trees of the ALS cities except the city that is predicted.
 The predictions are rescaled so that their variance equals that of the ALS heights of the training trees (reduced major axis, Cohen et al. 2003), since a regression alone draws small and tall trees towards the mean.
 heights(T) returns left-out heights, mean height of the training trees, the model of all ALS cities and the models of the left-out cities. As a script: writes them into table56c.pkl and fusion56c.pkl and compares targets (height56c.log)."""
-import sys, pickle, numpy as np, pandas as pd; sys.path[:0] = ['workflow', 'workflow']
-from height_dev import Height, cityweights; from sklearn.preprocessing import SplineTransformer; from sklearn.linear_model import Ridge
+import sys, pickle, numpy as np, pandas as pd
+from model import Height, cityweights; from sklearn.preprocessing import SplineTransformer; from sklearn.linear_model import Ridge
 T10 = ['m5', 'm9', 'c10', 'c30', 'p90', 'p50', 'p10', 'p50m', 'b10', 'b30']
 class HeightV(Height):
     """additive ridge regression with the variance of the target; knots between the 0.5th and 99.5th percentile of an input and constant beyond, since few trees support a curve at the ends (height_tail.py)"""
