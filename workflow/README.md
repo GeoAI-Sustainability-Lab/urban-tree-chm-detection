@@ -14,15 +14,16 @@ again without the source data, from the positions in [`../data/positions`](../da
 
 ## Run from the start
 
-The steps were run in an empty folder for release 2.0.1, except step 17 and the 18 larger cities of step 12 (all inventoried trees). The inventories of the further
-cities (step 0) and the laser scanning windows (step 2) were the downloads made for the study, and windows of every provider were read again and agreed with them.
+The steps were run in an empty folder for release 2.0.1. The inventories of the further cities (step 0) and the laser scanning windows (step 2) were the downloads
+made for the study, and windows of every provider were read again and agreed with them.
 
 - Positions, inputs, displacements, heights, and the threshold are equal to the published ones.
-- The solver of the logistic regression stops at a tolerance. Refitted probabilities differ by up to 0.007, and the rates in `tables/` by up to 0.1 percentage points.
-- Two rows change more, because several thresholds or designs are almost equally good. For the fusion without co-registration from 25 training cities
-  (`tables/transfer.csv`), the threshold moves by 0.05 and both rates by about 2 points, with the same Youden index. In the nested cross-validation
-  (`tables/variants.csv`), another design is selected in two of the eight groups of cities, which changes the median detection rate by 0.4 points
-  and the number of improved cities from 52 to 49.
+- The solver of the logistic regression stops at a tolerance, so refitted probabilities differ by up to 0.007 at the sampled positions and 0.02 among all inventoried
+  trees. The Youden indices in `tables/variants.csv` and `tables/transfer.csv` agree within 0.2 percentage points.
+- Detection and false positive rates agree within 0.1 points, unless several thresholds are almost equally good and another one is selected. Both rates then move
+  together with the same Youden index, by about 2 points in the fusion without co-registration from 25 training cities and by up to 0.4 points in two other variants.
+- In the nested cross-validation, another of several equally good designs is selected in two of the eight groups of cities. The median detection rate changes by
+  0.4 points and the number of improved cities from 52 to 49.
 
 ## Source data
 
