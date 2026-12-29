@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this code or data, please cite the archived record of this repository."
 title: "urban-tree-chm-detection: co-registration and additive fusion that correct a global 1 m canopy height map at urban trees (code, model coefficients, and derived data)"
 type: software
-version: 2.0.0
+version: 2.0.1
 date-released: 2026-12-29
 license: MIT
 doi: "10.5281/zenodo.25282423"

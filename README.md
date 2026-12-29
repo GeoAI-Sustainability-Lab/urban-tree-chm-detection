@@ -60,7 +60,9 @@ A table that already holds the ten inputs is processed from the command line wit
 | `b10`, `b30` | share of building footprints in squares of 12 and 30 m |
 
 The coefficients were fitted with trees of at least 8 m and empty positions along the streets of 56 cities. Both classes have equal
-weight, so the probability refers to equal shares of trees and empty positions. `adjust_share` converts it to another share.
+weight, so the probability refers to equal shares of trees and empty positions. `adjust_share` converts it to another share. Trees that are missing
+from an inventory count as empty positions in the training, so the probabilities are conservative. They rank positions well, and estimates of the actual
+share of trees may need a local calibration.
 
 ## Content
 
@@ -68,10 +70,12 @@ weight, so the probability refers to equal shares of trees and empty positions. 
 | --- | --- |
 | `src/urbantreechm/` | package, with the coefficients, the threshold (0.355), and the constant offsets in `model.json` |
 | `data/positions/` | 306,750 sampled positions, one file for each of the 56 cities: class, inputs, and the probability and height from the model fitted without the city. No coordinates and no attribute of the inventories other than the class |
+| `data/windows.csv` | windows in which the positions were sampled, 64 for each city |
 | `data/example.csv`, `data/expected.json` | values used by the tests |
 | `tables/` | derived tables, see [`tables/README.md`](tables/README.md) |
 | `docs/` | method, data dictionary, and data sources |
-| `workflow/` | scripts that produced the coefficients and the tables |
+| `workflow/` | scripts that produced the coefficients and the tables, see [`workflow/README.md`](workflow/README.md) |
+| `scripts/refit_models.py` | fits the models again from `data/positions/` and compares them with the published values |
 
 ## Licenses
 
