@@ -1,0 +1,32 @@
+No.,City,Publisher (dataset),License,Height,Date,Gap (years),Trees,≥8 m
+1,Victoria,"City of Victoria (Open Data Portal, Tree Species)",,Value,"2026, register",7.8,34876,19143
+2,San José,"City of San José (GIS Open Data, Street Trees)",,Value,"2013, record",-6.2,260793,112440
+3,Riverside,City of Riverside (Riverside Street Trees),,Class,"2020, file",0.2,94688,45015
+4,Las Vegas,City of Las Vegas (CLV_Trees),Use at own risk,Class,"2015, survey",-5.1,35312,2338
+5,Tempe,"City of Tempe (i-Tree results, July 2024)",Use with citation of the city,Class,"2021, file",1.2,27646,4162
+6,Plano,"City of Plano (Shade Map, Trees)",Use at own risk,Class,"2023, file",4.0,42378,19265
+7,Sioux Falls,City of Sioux Falls (Trees),,Value,"2024, survey",5.3,75153,48234
+8,Baton Rouge,City of Baton Rouge and Parish of East Baton Rouge (Tree Inventory),,Class,"2020, record",2.6,69638,54252
+9,Tallahassee,City of Tallahassee (Trees),,Value,"2024, survey",4.2,54978,33834
+10,Pittsburgh,City of Pittsburgh (City of Pittsburgh Trees),CC BY,Value,"2020, file",1.0,32926,14975
+11,Oakville,Town of Oakville (Trees),Town of Oakville Open Data License,Value,"2010, survey",-8.5,216818,91852
+12,Cali,"Departamento Administrativo de Gestión del Medio Ambiente, Cali (Censo Arbóreo, 2015)",CC BY,Value,"2015, survey",-4.6,290848,94029
+13,Pereira,Municipio de Pereira (Arbolado Pereira),,Value,"2026, file",6.6,37480,9370
+14,Maipú,Municipalidad de Maipú (Arbolado),,Value,"2019, record",-0.1,57072,16241
+15,Recife,"Prefeitura do Recife, Secretaria de Meio Ambiente e Sustentabilidade (Censo Arbóreo)",ODbL,Value,"2023, survey",5.5,11501,3415
+16,Belfast,Belfast City Council (Belfast Trees),Open Government Licence v3.0,Value,"2015, file",-3.6,54029,44543
+17,Alcobendas,Ayuntamiento de Alcobendas (Arbolado),,Class,"2026, file",6.1,37998,5792
+18,Rennes,Rennes Métropole (Arbres sur l’espace public),ODbL 1.0,Value,"2024, file",5.5,49550,34915
+19,Nottingham,"Nottingham City Council (Trees, NCC Maintained)",Open Government Licence v3.0,Value,"2026, register",8.5,44040,31019
+20,Tours,Tours Métropole Val de Loire (Arbres),Licence Ouverte 2.0,Class,"2023, record",3.5,23391,6510
+21,Toulouse,Toulouse Métropole (Arbres urbains),Licence Ouverte 2.0,Class,"2026, register",7.3,54648,38246
+22,Rotterdam,"Gemeente Rotterdam (Bomen, Obsurv)",,Class,"2022, record",2.4,192037,114834
+23,Breda,Gemeente Breda (Bomen),"Public, free use",Class,"2026, register",10.6,95708,83484
+24,Zwolle,Gemeente Zwolle (Bomen),,Class,"2026, register",12.7,76477,46167
+25,Neuss,Stadt Neuss (Baumbestand),CC0,Value,"2026, register",8.3,69761,51479
+26,Dortmund,Stadt Dortmund (Baumkataster),dl-de/zero-2-0,Value,"2026, register",8.2,91530,73800
+27,Strasbourg,Ville et Eurométropole de Strasbourg (Patrimoine arboré),Licence Ouverte 2.0,Value,"2026, register",7.3,81398,53381
+28,Würzburg,Stadt Würzburg (Baumkataster),dl-de/by-2-0,Value,"2026, register",9.3,42825,34266
+29,Leipzig,"Stadt Leipzig, Amt für Stadtgrün und Gewässer (Baumkataster)",dl-de/by-2-0,Value,"2026, register",7.7,26453,19203
+30,Bratislava,"Mestská časť Bratislava-Ružinov (Inventarizácia, Stromy)",,Value,"2021, survey",1.8,35922,22424
+31,Geelong,City of Greater Geelong (Trees),CC BY 3.0,Value,"2026, register",7.0,191426,33478

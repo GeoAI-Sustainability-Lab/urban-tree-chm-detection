@@ -1,0 +1,26 @@
+Code,City,Publisher,License,Height,Date,Gap (years),Trees,≥8 m
+ADL,Adelaide,City of Adelaide (data.sa.gov.au),CC BY,Value,"2025, file",5.3,5765,2360
+AMS,Amsterdam,"Gemeente Amsterdam (DSO-API, dataset bomen)",Public (openbaar),Class,"2020, record",0.5,256036,172779
+BCN,Barcelona,"Ajuntament de Barcelona (arbrat-viari, arbrat-zona; version before 2021 archived by Mapcolabora)",CC BY 4.0,Class,"2020, file",0.4,158738,114281
+BER,Berlin,"Senatsverwaltung für Mobilität, Verkehr, Klimaschutz und Umwelt (Geoportal Berlin)",dl-de/zero-2-0,Value,"2026, file",7.9,364343,288415
+BLQ,Bologna,Comune di Bologna (Open Data Bologna),CC BY 4.0,Class,"2007, survey",-12.7,86910,52834
+BOD,Bordeaux,Bordeaux Métropole (opendata.bordeaux-metropole.fr),Licence Ouverte (Etalab),Value,"2026, record",7.1,23781,12242
+BOG,Bogotá,Jardín Botánico de Bogotá (Datos Abiertos Bogotá),CC BY 4.0,Value,"2007, record",-8.2,650604,87545
+BUE,Buenos Aires,Gobierno de la Ciudad de Buenos Aires (Buenos Aires Data),CC BY 2.5 AR,Value,"2018, survey",-1.6,349258,207025
+CHC,Christchurch,Christchurch City Council,CC BY 4.0,Value,"2022, survey",2.7,72588,19445
+DUB,Dublin,"Dublin City Council (Smart Dublin, data.gov.ie)",CC BY 4.0,Class,"2022, survey",3.3,11024,5635
+EDI,Edinburgh,City of Edinburgh Council,Open Government Licence v3.0,Class,"2024, file",5.0,49799,19876
+HKG,Hong Kong,"Government of the Hong Kong SAR, ArchSD, AFCD and DSD (CSDI)",data.gov.hk terms of use,Value,"2020, record",1.7,135715,71948
+LAX,Los Angeles County,County of Los Angeles Department of Public Works,eGIS Hub terms of use,Value,"2026, register",6.6,161480,58409
+LON,London Camden,London Borough of Camden (Camden Open Data),Open Government Licence v3,Value,"2025, survey",5.8,11621,5851
+LYS,Lyon,Métropole de Lyon (data.grandlyon.com),Licence Ouverte 2.0,Value,"2021, survey",1.7,87641,41180
+MIL,Milan,Comune di Milano (dati.comune.milano.it),CC BY,Value,"2005, record",-13.4,161222,52383
+PAR,Paris,Ville de Paris (opendata.paris.fr),ODbL,Value,"2026, register",7.1,109241,74530
+RMQ,Taichung,"Construction Bureau, Taichung City Government (Taichung City open data platform)",Open Government Data License 1.0,Value,"2018, survey",-1.0,14960,8772
+SAO,São Paulo,"Prefeitura de São Paulo (GeoSampa, SVMA SISGAU)",CC BY-SA 4.0,Value,"2013, survey",-6.4,7301,3585
+SYD,Sydney,City of Sydney,CC BY 4.0,Value,"2026, register",7.2,35303,20008
+TPE,Taipei,"Taipei City Government (Data.Taipei, street-tree data)",Open Government Data License 1.0,Value,"2023, survey",5.1,88629,55488
+TYO,Tokyo,"Bureau of Construction, Tokyo Metropolitan Government (Tokyo open data catalog)",CC BY,Value,"2023, survey",3.7,226191,53640
+VIE,Vienna,"Stadt Wien (data.gv.at, Baumkataster)",CC BY 4.0,Class,"2026, register",7.1,97948,65915
+WLG,Wellington,Wellington City Council,CC BY 3.0 NZ,Value,"2023, survey",3.6,10441,1557
+YVR,Vancouver,"City of Vancouver (opendata.vancouver.ca, Public trees)",Open Government Licence – Vancouver,Class,"2026, register",6.5,182116,89726

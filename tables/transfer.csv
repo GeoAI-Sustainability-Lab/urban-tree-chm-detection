@@ -1,0 +1,10 @@
+Product,Detection rate (%),False positive rate (%),Youden index,AUC,Median detection rate (%),Cities improved
+Released map,76.9,8.6,68.3,0.869,86.7,
+Co-registered map,87.8,4.2,83.6,0.937,91.8,26
+"Fusion only, 25 training cities",84.9,9.5,75.3,0.942,89.9,27
+"Fusion only, 55 training cities",86.4,8.5,77.9,0.949,91.9,30
+"Corrected map, 25 training cities",90.9,5.5,85.3,0.971,91.4,26
+"Corrected map, 55 training cities",90.6,3.8,86.8,0.975,92.5,28
+"Corrected map, 25 training cities, threshold of the row above",91.1,6.0,85.1,0.971,91.7,26
+"Co-registered map, parameters of 25 cities, regular grid",87.2,4.7,82.5,0.932,91.6,23
+"Corrected map, parameters of 25 cities, regular grid",89.9,5.0,84.9,0.968,90.5,23

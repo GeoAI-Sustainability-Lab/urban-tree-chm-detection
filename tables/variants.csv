@@ -1,0 +1,33 @@
+Variant,Detection rate (%),False positive rate (%),Youden index,AUC,Median detection rate (%),Cities improved
+Maps,,,,,,
+"Released map, 2 m rule",79.6,7.4,72.2,0.890,84.6,
+"Co-registered map, 2 m rule",86.7,5.4,81.3,0.929,88.6,44
+"Released map, 1 m rule",83.3,9.9,73.5,0.890,87.4,55
+"Co-registered map, 1 m rule",89.1,7.6,81.5,0.929,90.8,53
+Fusion model,,,,,,
+"Additive, ten inputs (corrected map)",90.5,5.0,85.6,0.972,92.1,51
+Linear logistic regression,86.9,6.5,80.4,0.959,88.0,37
+Gradient-boosted trees,91.1,5.5,85.7,0.973,92.3,52
+"Additive, inputs at released positions",88.0,7.1,80.9,0.959,90.7,54
+"Corrected map, threshold of the row above",89.7,4.4,85.4,0.972,91.4,47
+"Additive, sources",,,,,,
+CHM v2,87.8,6.3,81.5,0.943,90.4,50
+CHM v2 and buildings,89.7,5.7,84.0,0.961,91.5,52
+CHM v2 and NDVI,89.1,5.3,83.8,0.966,91.0,47
+NDVI,86.8,26.5,60.3,0.880,85.1,31
+NDVI and buildings,87.8,25.0,62.8,0.894,86.3,33
+"Additive, one input left out",,,,,,
+"Largest height, 5 × 5 pixels",90.7,5.7,85.0,0.971,92.5,53
+"Largest height, 9 × 9 pixels",90.4,5.4,85.0,0.971,91.9,52
+"Canopy share, 10 m",90.9,5.6,85.3,0.972,92.1,52
+"Canopy share, 30 m",90.7,5.1,85.5,0.972,92.4,52
+"NDVI, 90th percentile",90.6,5.0,85.6,0.973,92.3,51
+"NDVI, median",89.7,4.8,84.8,0.968,91.5,50
+"NDVI, 10th percentile",90.8,5.2,85.6,0.972,92.4,52
+"NDVI, median over 30 m",89.0,4.6,84.4,0.967,90.6,48
+"Building share, 12 m",90.1,5.8,84.3,0.968,92.1,52
+"Building share, 30 m",91.1,5.6,85.5,0.972,92.9,52
+Choice of the design and of the windows,,,,,,
+Nested cross-validation,90.4,5.3,85.0,0.972,92.2,52
+"Windows from the regular grid, co-registered map",86.8,5.4,81.4,0.929,88.2,43
+"Windows from the regular grid, corrected map",90.7,5.0,85.7,0.971,91.7,49

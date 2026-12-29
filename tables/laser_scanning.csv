@@ -1,0 +1,25 @@
+City,Survey and product,Cell (m),Acquisition,Use
+Alcobendas,"PNOA-LiDAR, normalized surface model of vegetation, first coverage",2.5,2008–2015,"Labels, heights, position"
+Amsterdam,"AHN4, surface minus terrain model",0.5,2020-04-04–2020-04-06,"Labels, heights, position"
+Barcelona,"PNOA-LiDAR, normalized surface model of vegetation, first coverage",2.5,2008–2015,"Labels, heights, position"
+Bordeaux,"IGN LiDAR HD, height above ground",0.5,2023-09-14–2023-09-15,"Labels, heights, position"
+Breda,"AHN4, surface minus terrain model",0.5,2020–2022,"Labels, heights, position"
+Christchurch,"LINZ, surface minus terrain model",1,2018-07-20–2019-03-01,"Labels, heights, position"
+Edinburgh,"Scottish Public Sector LiDAR, Phase 5, surface minus terrain model",0.5,2021,"Labels, heights, position"
+Lyon,"IGN LiDAR HD, height above ground",0.5,2021-04-14–2022-07-05,"Labels, heights, position"
+Paris,"IGN LiDAR HD, height above ground",0.5,2023-03-01–2023-03-03,"Labels, heights, position"
+Rennes,"IGN LiDAR HD, height above ground",0.5,2024-01-20–2024-03-07,"Labels, heights, position"
+Rotterdam,"AHN4, surface minus terrain model",0.5,2020–2022,"Labels, heights, position"
+Strasbourg,"IGN LiDAR HD, height above ground",0.5,2022-01-12–2022-03-01,"Labels, heights, position"
+Toulouse,"IGN LiDAR HD, height above ground",0.5,2022-05-29–2022-06-15,"Labels, heights, position"
+Tours,"IGN LiDAR HD, height above ground",0.5,2023-02-08–2023-02-27,"Labels, heights, position"
+Wellington,"LINZ, surface minus terrain model",1,2019-03-20–2020-03-14,"Labels, heights, position"
+Zwolle,"AHN4, surface minus terrain model",0.5,2020–2022,"Labels, heights, position"
+Baton Rouge,"USGS 3DEP, height above ground",2,2017–2019,Position
+Las Vegas,"USGS 3DEP, height above ground",2,2016,Position
+Los Angeles County,"USGS 3DEP, height above ground",2,2016,Position
+Pittsburgh,"USGS 3DEP, height above ground",2,2019,Position
+Plano,"USGS 3DEP, height above ground",2,2018,Position
+Riverside,"USGS 3DEP, height above ground",2,2018,Position
+Tallahassee,"USGS 3DEP, height above ground",2,"2009, 2018",Position
+Würzburg,"Bavaria, DOM20 (surface model from aerial images) minus DGM1",0.2–1,,Constant offsets

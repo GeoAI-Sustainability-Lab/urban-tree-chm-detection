@@ -1,0 +1,8 @@
+Height estimate,"All checked trees, MAE (m)","All checked trees, bias (m)","Recovered trees, MAE (m)","Recovered trees, bias (m)"
+"Released map, height at the position",5.17,-4.00,9.97,-9.97
+"Co-registered map, height at the position",4.24,-3.00,5.62,-5.22
+"Height model, height at the position",3.25,-0.39,3.42,-2.20
+"Height model, four inputs of the map",3.24,-0.39,3.42,-2.25
+"Height model, map and buildings",3.21,-0.36,3.28,-2.04
+"Height model, map and annual NDVI",3.24,-0.43,3.31,-1.91
+"Height model, ten inputs (corrected map)",3.23,-0.41,3.22,-1.81

@@ -1,0 +1,32 @@
+Condition,Class,Cities,Trees,Detection: Released,Detection: Co-registered,Detection: Corrected
+Displacement of the image (m),0–2,11,212265,0.766522,0.767182,0.842098
+Displacement of the image (m),2–4,16,628770,0.838712,0.852118,0.890324
+Displacement of the image (m),4–6,12,293540,0.787755,0.821155,0.86126
+Displacement of the image (m),6–8,8,382549,0.668846,0.760899,0.822575
+Displacement of the image (m),8–14,4,56342,0.685241,0.724843,0.77604
+Leaf habit and season of the image,"deciduous, leaf-off",10,243804,0.706337,0.735052,0.805903
+Leaf habit and season of the image,"deciduous, leaf-on",10,217792,0.76071,0.801084,0.857458
+Leaf habit and season of the image,"evergreen, leaf-off",8,90504,0.827569,0.832721,0.885057
+Leaf habit and season of the image,"evergreen, leaf-on",8,74698,0.772988,0.808191,0.862794
+"Street canyon, height-to-width ratio",<0.5,25,863388,0.836007,0.853083,0.888042
+"Street canyon, height-to-width ratio",0.5–1,25,323221,0.77192,0.800165,0.87729
+"Street canyon, height-to-width ratio",≥1,25,398820,0.63583,0.674723,0.780289
+Inventory height (m),1–2,11,269276,0.316382,0.327245,0.406905
+Inventory height (m),2–4,25,542353,0.4118,0.419226,0.501107
+Inventory height (m),4–6,19,476311,0.453934,0.465259,0.555968
+Inventory height (m),6–8,22,484985,0.587042,0.608787,0.6933
+Inventory height (m),8–10,21,346021,0.692454,0.716291,0.797761
+Inventory height (m),10–12,21,360650,0.738131,0.757661,0.838079
+Inventory height (m),12–16,24,439417,0.822013,0.841646,0.900253
+Inventory height (m),16–20,23,279182,0.871739,0.893328,0.929237
+Inventory height (m),20–40,22,159954,0.898683,0.915458,0.935641
+Crown width (m),0–1,10,59899,0.359986,0.37239,0.441141
+Crown width (m),1–2,14,183531,0.374872,0.386153,0.456472
+Crown width (m),2–3,11,122256,0.441593,0.46021,0.548105
+Crown width (m),3–4,11,144570,0.533301,0.550297,0.640501
+Crown width (m),4–5,14,165532,0.643761,0.667992,0.745806
+Crown width (m),5–6,11,80861,0.697228,0.722559,0.800641
+Crown width (m),6–8,14,177237,0.791157,0.815245,0.872028
+Crown width (m),8–10,11,85095,0.83618,0.852051,0.903382
+Crown width (m),10–12,14,65871,0.87225,0.895881,0.928045
+Crown width (m),12–40,14,62766,0.905057,0.922558,0.949286
