@@ -21,7 +21,7 @@
  "license": "MIT",
  "access_right": "open",
  "language": "eng",
- "version": "2.0.0",
+ "version": "2.0.1",
  "publication_date": "2026-12-29",
  "notes": "Code is released under the MIT License. Sampled positions follow the ODbL 1.0, and tables, documentation, and coefficients follow CC BY 4.0 (DATA_LICENSE.md). The source data stay under the terms of their providers."
 }
