@@ -1,8 +1,9 @@
 cff-version: 1.2.0
-message: "If you use this code or data, please cite the Zenodo record of this repository."
-title: "urban-tree-chm-detection: tree-level benchmark of global 1 m canopy height maps from vision foundation models in 25 cities"
-version: 1.0.1
-date-released: 2026-12-16
+message: "If you use this code or data, please cite the archived record of this repository."
+title: "urban-tree-chm-detection: co-registration and additive fusion that correct a global 1 m canopy height map at urban trees (code, model coefficients, and derived data)"
+type: software
+version: 2.0.0
+date-released: 2026-12-29
 license: MIT
 doi: "10.5281/zenodo.25282423"
 repository-code: "https://github.com/GeoAI-Sustainability-Lab/urban-tree-chm-detection"
@@ -12,11 +13,10 @@ authors:
     orcid: "https://orcid.org/0000-0002-6616-6906"
     affiliation: "Department of Forestry, National Chung Hsing University, Taichung, Taiwan"
 keywords:
-  - canopy height model
-  - vision foundation model
-  - urban forest
-  - tree inventory
-  - accuracy assessment
-  - crown diameter
+  - canopy height map
+  - urban trees
+  - co-registration
+  - data fusion
+  - Sentinel-2
+  - additive model
   - airborne laser scanning
-  - street-level imagery

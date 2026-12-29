@@ -1,133 +1,88 @@
-# Tree-level benchmark of global 1 m canopy height maps in 25 cities
+# urban-tree-chm-detection
 
-Code, derived data and the register of verified results for a tree-by-tree benchmark of two global 1 m canopy
-height models (CHMs) produced with vision foundation models by Meta and the World Resources Institute: CHM v1
-(self-supervised vision transformer) and CHM v2 (DINOv3 backbone). The benchmark uses 3,358,655 inventoried trees
-in 25 cities. A tree is detected when the CHM maximum in a 5 × 5 pixel window centred on its inventoried position
-is at least 2 m. The same rule at 25,490 between-tree midpoints gives the background rate, airborne laser scanning
-(ALS) at eight sites and blinded street-level images check the inventoried positions, and recorded crown diameters
-give a crown-diameter detection function that can be carried to another city.
+Python package, model coefficients, and derived data for correcting a released global 1 m canopy height map (CHM v2 of Meta and
+the World Resources Institute, built on DINOv3) at urban trees. The correction uses public layers only and needs neither the
+satellite images behind the map nor a new training of the foundation model.
 
-Author: Yu-Chun Hsu, Department of Forestry, National Chung Hsing University, Taichung, Taiwan
-(ORCID https://orcid.org/0000-0002-6616-6906). Archived on Zenodo: https://doi.org/10.5281/zenodo.25282423 (all
-versions; v1.0.0 is https://doi.org/10.5281/zenodo.25282424). Citation metadata is in `CITATION.cff` and `.zenodo.json`.
+1. **Co-registration** (`urbantreechm.coregister`). One displacement of the map is estimated for each image date of a city by
+   correlating the map with building footprints (negative sign) and with annual Sentinel-2 greenness, and is then removed.
+2. **Additive fusion** (`urbantreechm.inputs`, `urbantreechm.fusion`). Ten inputs from the co-registered map, the annual NDVI, and
+   the building footprints give the probability that a tree stands at a position, its height, and the contribution of each source.
 
-The repository contains no original inventory records, CHM tiles, ALS tiles, building footprints or street-level
-images. It provides the tree-level values of the ALS check, the image keys and labels of the street-level check,
-the per-city detection-function parameters, the register of every reported value, the values behind every figure,
-the derived tables, and the analysis scripts as run.
+Author: Yu-Chun Hsu, Department of Forestry, National Chung Hsing University, Taichung, Taiwan ([ORCID](https://orcid.org/0000-0002-6616-6906)).
+Archive: https://doi.org/10.5281/zenodo.25282423 (all versions).
 
-## Main quantities reproduced from the released data
-
-`scripts/reproduce_results.py` recomputes the following from `data/` and checks every value against
-`expected/results.json`:
-
-- ALS check: nine surveys at eight sites (Wellington, Christchurch, Camden in London with two surveys, Amsterdam,
-  Paris, Lyon, Bordeaux and Los Angeles County), 595,714 inventoried positions. Share of positions with a height
-  above ground of at least 2 m within 6 m and 10 m squares, CHM v1 and v2 detection of ALS-confirmed and
-  ALS-unconfirmed positions, and CHM v2 detection by ALS height class for trees more than 5 m from a building.
-- Street-level presence check: 600 blinded Mapillary images in Taipei, Dublin, Tokyo and Los Angeles County, the
-  author's labels as the single reader, Wilson intervals by stratum and within-city ratios with bootstrap intervals
-  (4,000 resamples). The labels of a second reader and the consensus labels are included for the sensitivity
-  analysis.
-- Crown-diameter detection function: background-adjusted crown diameter at 50 % and 90 % CHM v2 detection in 13
-  cities, its relation with the ground sampling distance and with the crown-class interpolation.
-
-The other results (detection by city and version, between-tree midpoints and the ablation of the rule, season,
-building shadow, taxa, composition and weight of undetected trees, cross-city transfer and local sampling) are in
-the register `register/verified_facts.json` (88 facts from 35 stages (0 to 34)), the figure values and the tables. They were
-computed from the full tree-level tables, which are rebuilt from the public sources with the scripts in
-`analysis/`.
-
-## Quick start
+## Install
 
 ```bash
 git clone https://github.com/GeoAI-Sustainability-Lab/urban-tree-chm-detection.git
 cd urban-tree-chm-detection
-python -m venv .venv
+python -m pip install -e ".[test]"
+python -m pytest -q
 ```
 
-Windows PowerShell:
+## Use in a new city
 
-```powershell
-.venv\Scripts\python -m pip install --upgrade pip
-.venv\Scripts\python -m pip install -e ".[test]"
-.venv\Scripts\python scripts\verify_release.py
-.venv\Scripts\python scripts\reproduce_results.py
-.venv\Scripts\python -m pytest -q
+Displacement of one image date, from windows of 512 x 512 pixels. Each window holds the map with a margin of 24 pixels on every side
+(560 x 560), the building footprints (1 inside, 0 outside), and the 90th percentile of NDVI on the pixels of the map.
+
+```python
+from urbantreechm import building_surface, displacement, load_model, ndvi_surface, pixel_size
+
+model = load_model()
+offsets = model["coregistration"]["offsets"]
+surfaces = {"buildings": [building_surface(chm, building) for chm, building, ndvi in windows],
+            "ndvi": [ndvi_surface(chm, ndvi) for chm, building, ndvi in windows]}
+d = displacement(surfaces, pixel=pixel_size(latitude), latitude=latitude, offsets=offsets)
 ```
 
-Linux or macOS:
+`d.east` and `d.north` are meters. The co-registered map at a position is the released map at the position moved by `d`. Without an
+estimate (fewer than three windows, or two estimates more than 8 m apart) both are zero and `d.layers` is 0.
 
-```bash
-.venv/bin/python -m pip install --upgrade pip
-.venv/bin/python -m pip install -e '.[test]'
-.venv/bin/python scripts/verify_release.py
-.venv/bin/python scripts/reproduce_results.py
-.venv/bin/python -m pytest -q
-```
-
-## Using the detection function in a new city
+Probability and height at the positions, with the map read at the moved positions:
 
 ```python
 import pandas as pd
-from urbantreechm import correct_count, detection_function, local_sample_rate
-from urbantreechm.als import summarise_run
+from urbantreechm import building_inputs, map_inputs, ndvi_inputs, predict
 
-# ALS check of one survey from the released table
-paris = summarise_run(pd.read_csv("data/als/trees/paris.csv.gz"))
-print(paris["present6"], 1 - paris["om_v2_confirmed"])
-
-# detection function of a city: crown diameters (m), 0/1 detection (CHM window maximum >= 2 m) and the
-# between-tree midpoint rate g of that city; c50 is the crown diameter at 50 % detection after background adjustment
-fit = detection_function(crown_m, is_detected, g=g)
-c50, flag = fit["c50"]
-# expected detection of another set of trees (for example a planting list) and the implied number of trees
-expected = correct_count(other_crowns_m, fit["crown_m"], fit["detection"], n_detected_on_map=n_detected)
-# city detection rate and Wilson interval from a random local sample of n trees, k of them detected
-p, lo, hi = local_sample_rate(k, n)
+x = pd.concat([map_inputs(chm, col, row, pixel), ndvi_inputs(percentiles, u, v, cell_x, cell_y), building_inputs(building, col, row, pixel)], axis=1)
+result = predict(x)          # probability, tree, height_m, contribution_map, contribution_ndvi, contribution_buildings
 ```
 
-## Repository layout
+A table that already holds the ten inputs is processed from the command line with `python -m urbantreechm positions.csv result.csv`.
 
-```text
-data/als/trees/          tree-level ALS and CHM values, one table per ALS survey
-data/als/tiles/          ALS tiles used (URL, size, SHA-256, acquisition metadata)
-data/streetview/         image keys, blinded codes, strata and labels of the street-level check
-data/crown/              per-city crown-diameter detection function parameters
-register/                register of verified results and the values behind every figure
-tables/                  derived tables (Data S1, Tables D1-D9; supplementary Tables S1-S7) as CSV
-src/urbantreechm/        detection rule, background adjustment, detection function, ALS check, calibration
-scripts/                 verification and reproduction entry points
-expected/                frozen numerical contract
-tests/                   unit and release-contract tests
-analysis/                verification chain, table rebuild, sampling, crown and figure scripts as run
-docs/                    data dictionary, provenance and reproduction notes
-```
+| Input | Content |
+| --- | --- |
+| `m5`, `m9` | largest map height within 5 x 5 and 9 x 9 pixels (m) |
+| `c10`, `c30` | share of pixels with a map height of at least 2 m in squares of 10 and 30 m |
+| `p90`, `p50`, `p10` | 90th, 50th, and 10th percentile of NDVI, ESA WorldCover 2021 Sentinel-2 composite |
+| `p50m` | mean of the median NDVI over 30 m |
+| `b10`, `b30` | share of building footprints in squares of 12 and 30 m |
 
-Field definitions are in [`docs/data_dictionary.md`](docs/data_dictionary.md), sources and licences in
-[`docs/data_provenance.md`](docs/data_provenance.md) and
-[`docs/data_provenance_inventories.md`](docs/data_provenance_inventories.md), the reproduction design in
-[`docs/reproducibility.md`](docs/reproducibility.md), and the stages of the analysis in
-[`analysis/README.md`](analysis/README.md).
+The coefficients were fitted with trees of at least 8 m and empty positions along the streets of 56 cities. Both classes have equal
+weight, so the probability refers to equal shares of trees and empty positions. `adjust_share` converts it to another share.
 
-## Versions
+## Content
 
-v1.0.0 is the first public release; v1.0.1 re-selects the Lyon window of the crown-size image case and follows the revised
-supplementary tables (S1–S7). See [`CHANGELOG.md`](CHANGELOG.md).
+| Path | Content |
+| --- | --- |
+| `src/urbantreechm/` | package, with the coefficients, the threshold (0.355), and the constant offsets in `model.json` |
+| `data/positions/` | 306,750 sampled positions, one file for each of the 56 cities: class, inputs, and the probability and height from the model fitted without the city. No coordinates and no attribute of the inventories other than the class |
+| `data/example.csv`, `data/expected.json` | values used by the tests |
+| `tables/` | derived tables, see [`tables/README.md`](tables/README.md) |
+| `docs/` | method, data dictionary, and data sources |
+| `workflow/` | scripts that produced the coefficients and the tables |
+
+## Licenses
+
+Code: MIT License (`LICENSE`). Data: see [`DATA_LICENSE.md`](DATA_LICENSE.md). The source data are not redistributed and stay under the terms of
+their providers.
 
 ## Funding
 
-National Science and Technology Council, Taiwan: Grant NSTC 114-2634-F-005-002 (Smart Sustainable New Agriculture
-Research Center, SMARTer) and Grant NSTC 114-2121-M-005-007-MY2.
+National Science and Technology Council, Taiwan, through the Smart Sustainable New Agriculture Research Center (SMARTer): NSTC 114-2634-F-005-002
+and NSTC 114-2121-M-005-007-MY2.
 
-## License and citation
+## Citation and contact
 
-Code is released under the MIT License (`LICENSE`). Derived data are released under the terms in
-[`DATA_LICENSE.md`](DATA_LICENSE.md); source observations keep their original provider terms. Please cite the
-Zenodo record of this repository, https://doi.org/10.5281/zenodo.25282423 (`CITATION.cff`).
-
-## Contact
-
-Yu-Chun Hsu, Department of Forestry, National Chung Hsing University, Taichung, Taiwan · bigq@nchu.edu.tw ·
-ORCID 0000-0002-6616-6906
+Please cite the archived record of this repository (`CITATION.cff`). Contact: Yu-Chun Hsu, bigq@nchu.edu.tw.
