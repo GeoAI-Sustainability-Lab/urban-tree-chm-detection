@@ -1,0 +1,19 @@
+{
+ "positions": 306750,
+ "cities_checked": 16,
+ "detection_rate": {
+  "released": 0.7961686126712063,
+  "coregistered": 0.8670469533222499,
+  "corrected": 0.905397395762441
+ },
+ "false_positive_rate": {
+  "released": 0.07387274937162629,
+  "coregistered": 0.05387913227642477,
+  "corrected": 0.04978157048888679
+ },
+ "median_detection_rate_56": {
+  "released": 0.8458764988987683,
+  "coregistered": 0.8864012280392503,
+  "corrected": 0.9205564895566997
+ }
+}
