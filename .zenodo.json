@@ -1,1 +1,27 @@
-{"title": "urban-tree-chm-detection: tree-level benchmark of global 1 m canopy height maps from vision foundation models in 25 cities (code, derived data and verified results)", "upload_type": "software", "description": "<p>Code, derived data and the register of verified results for a tree-by-tree benchmark of two global 1 m canopy height models produced with vision foundation models by Meta and the World Resources Institute (CHM v1, self-supervised vision transformer; CHM v2, DINOv3 backbone) against 3,358,655 inventoried trees in 25 cities. A tree is detected when the CHM maximum in a 5 × 5 pixel window centred on its inventoried position is at least 2 m; 25,490 between-tree midpoints give the background rate under the same rule.</p><p><b>Purpose of the data.</b> Tree-level values of the airborne laser scanning (ALS) check at eight sites (nine surveys, 595,714 inventoried positions): CHM v1 and v2 window maxima, ALS height maxima within 6 m and 10 m squares and a building-distance flag; the image keys, blinded codes, strata and labels of the street-level presence check (600 Mapillary images, no images); per-city parameters of the crown-diameter detection function; the register of every reported value with its definition and source (88 facts from 35 stages, 0 to 34); the values behind every figure; and the derived tables (Data S1, Tables D1–D9, and supplementary Tables S1–S7). Original inventories, CHM tiles, ALS tiles, building footprints and street-level images are not redistributed.</p><p><b>Purpose of the code.</b> (1) A Python package (urbantreechm) with the detection rule, background adjustment, isotonic crown-diameter detection function, ALS check and calibration from a local sample, with scripts that recompute the ALS check, the street-level strata and the crown-function summary from the released tables and compare them with a frozen numerical contract. (2) The verification chain, table rebuild, sampling, crown and figure scripts as run, which compute every reported value from the public sources.</p><p>Funding: National Science and Technology Council, Taiwan (NSTC 114-2634-F-005-002; NSTC 114-2121-M-005-007-MY2).</p>", "creators": [{"name": "Hsu, Yu-Chun", "affiliation": "Department of Forestry, National Chung Hsing University, Taichung, Taiwan", "orcid": "0000-0002-6616-6906"}], "keywords": ["canopy height model", "vision foundation model", "DINOv3", "urban forest", "street trees", "tree inventory", "accuracy assessment", "crown diameter", "airborne laser scanning", "street-level imagery", "reproducibility", "verification chain"], "license": "MIT", "access_right": "open", "language": "eng", "version": "1.0.1", "notes": "Code is released under the MIT License. Derived data follow DATA_LICENSE.md: tree-level ALS tables under ODbL 1.0 (they combine values derived from ODbL sources), street-level labels and image keys under CC BY-SA 4.0, aggregate tables, the register and the figure values under CC BY 4.0. Original inventories, canopy height tiles, ALS tiles, building footprints and street-level images are not redistributed and remain under their providers' terms."}
+{
+ "title": "urban-tree-chm-detection: co-registration and additive fusion that correct a global 1 m canopy height map at urban trees (code, model coefficients, and derived data)",
+ "upload_type": "software",
+ "description": "<p>Python package, model coefficients, and derived data for correcting a released global 1 m canopy height map (CHM v2 of Meta and the World Resources Institute, built on DINOv3) at urban trees with public layers.</p><p><b>Code.</b> Co-registration of the map by image date with building footprints and annual Sentinel-2 greenness, and an additive fusion of ten inputs that gives tree probability, tree height, and the contribution of each source, with tests and the scripts of the workflow.</p><p><b>Data.</b> Coefficients of the additive models, 306,750 sampled positions in 56 cities without coordinates (class, inputs, probability, and height from models fitted without the city), and derived tables by city, image date, and variant. Tree inventories, canopy height tiles, composites, building footprints, and laser scanning data are not redistributed.</p><p>Funding: National Science and Technology Council, Taiwan (NSTC 114-2634-F-005-002; NSTC 114-2121-M-005-007-MY2).</p>",
+ "creators": [
+  {
+   "name": "Hsu, Yu-Chun",
+   "affiliation": "Department of Forestry, National Chung Hsing University, Taichung, Taiwan",
+   "orcid": "0000-0002-6616-6906"
+  }
+ ],
+ "keywords": [
+  "canopy height map",
+  "urban trees",
+  "co-registration",
+  "data fusion",
+  "Sentinel-2",
+  "additive model",
+  "airborne laser scanning"
+ ],
+ "license": "MIT",
+ "access_right": "open",
+ "language": "eng",
+ "version": "2.0.0",
+ "publication_date": "2026-12-29",
+ "notes": "Code is released under the MIT License. Sampled positions follow the ODbL 1.0, and tables, documentation, and coefficients follow CC BY 4.0 (DATA_LICENSE.md). The source data stay under the terms of their providers."
+}
