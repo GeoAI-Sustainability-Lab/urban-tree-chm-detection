@@ -4,7 +4,7 @@
  "detection_rate": {
   "released": 0.7961686126712063,
   "coregistered": 0.8670469533222499,
-  "corrected": 0.905397395762441
+  "corrected": 0.9053669228224118
  },
  "false_positive_rate": {
   "released": 0.07387274937162629,
