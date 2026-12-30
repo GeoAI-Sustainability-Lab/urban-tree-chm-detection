@@ -6,6 +6,8 @@ NDVI 0.45–0.60,15,4925,72.3,83.6,88.9
 NDVI ≥0.60,16,12592,90.9,95.3,96.1
 Images from leaf-off months,5,7869,66.3,74.3,82.3
 Images from other months,13,14913,83.6,91.1,93.1
+ALS height ≥8 m,16,17571,84.9,91.4,94.7
+ALS height 2–<8 m,12,5138,53.5,63.8,70.9
 Years at most three apart,8,7713,84.3,92.2,94.3
 "Checked labels, false positive rate (%)",,,,,
 NDVI <0.30,16,7563,5.2,4.4,2.3
@@ -24,3 +26,9 @@ Images from other months,47,56420,83.8,88.3,90.5
 "Inventory labels, detection rate, cities with images from both (%)",,,,,
 Images from leaf-off months,13,12563,73.4,78.5,83.7
 Images from other months,13,8320,79.9,85.7,87.5
+"Inventory labels, detection rate, by date of the inventory (%)",,,,,
+At most three years from the image,13,28350,79.4,83.0,87.5
+More than three years from the image,43,56193,82.0,86.1,89.7
+Survey dates,18,31589,81.9,84.3,88.3
+"Survey dates, at most three years from the image",5,13989,76.9,81.4,87.4
+"Survey dates, more than three years from the image",13,17600,83.8,85.4,88.6

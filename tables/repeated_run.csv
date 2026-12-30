@@ -1,0 +1,17 @@
+Table,Row,Run,Threshold,Detection rate (%),False positive rate (%),Youden index,AUC,Median detection rate (%),Cities improved
+variants.csv,"Corrected map, threshold of the row above",published,0.385,89.7,4.4,85.4,0.972,91.4,47
+variants.csv,"Corrected map, threshold of the row above",repeated,0.385,89.7,4.4,85.3,0.972,91.4,47
+variants.csv,CHM v2 and NDVI,published,0.385,89.1,5.3,83.8,0.966,91.0,47
+variants.csv,CHM v2 and NDVI,repeated,0.370,89.5,5.7,83.8,0.966,91.3,51
+variants.csv,"Canopy share, 30 m",published,0.350,90.7,5.1,85.5,0.972,92.4,52
+variants.csv,"Canopy share, 30 m",repeated,0.365,90.3,4.8,85.5,0.972,92.0,52
+variants.csv,"NDVI, 90th percentile",published,0.355,90.6,5.0,85.6,0.973,92.3,51
+variants.csv,"NDVI, 90th percentile",repeated,0.355,90.6,5.0,85.5,0.973,92.3,51
+variants.csv,"Building share, 30 m",published,0.330,91.1,5.6,85.5,0.972,92.9,52
+variants.csv,"Building share, 30 m",repeated,0.330,91.1,5.5,85.6,0.972,92.9,52
+variants.csv,Nested cross-validation,published,0.335-0.390,90.4,5.3,85.0,0.972,92.2,52
+variants.csv,Nested cross-validation,repeated,0.340-0.390,90.3,5.4,84.9,0.972,91.8,49
+transfer.csv,"Fusion only, 25 training cities",published,0.370,84.9,9.5,75.3,0.942,89.9,27
+transfer.csv,"Fusion only, 25 training cities",repeated,0.420,82.6,7.3,75.3,0.942,88.4,23
+transfer.csv,"Corrected map, parameters of 25 cities, regular grid",published,0.385,89.9,5.0,84.9,0.968,90.5,23
+transfer.csv,"Corrected map, parameters of 25 cities, regular grid",repeated,0.385,90.0,5.0,84.9,0.968,90.4,23
