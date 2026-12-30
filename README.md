@@ -69,7 +69,7 @@ share of trees may need a local calibration.
 | Path | Content |
 | --- | --- |
 | `src/urbantreechm/` | package, with the coefficients, the threshold (0.355), and the constant offsets in `model.json` |
-| `data/positions/` | 306,750 sampled positions, one file for each of the 56 cities: class, inputs, and the probability and height from the model fitted without the city. No coordinates and no attribute of the inventories other than the class |
+| `data/positions/` | 306,750 sampled positions, one file for each of the 56 cities: class, inputs, the probability and height from the model fitted without the city, and the laser scanning values used for the checks. No coordinates and no attribute of the inventories other than the class |
 | `data/windows.csv` | windows in which the positions were sampled, 64 for each city |
 | `data/example.csv`, `data/expected.json` | values used by the tests |
 | `tables/` | derived tables, see [`tables/README.md`](tables/README.md) |
@@ -77,10 +77,22 @@ share of trees may need a local calibration.
 | `workflow/` | scripts that produced the coefficients and the tables, see [`workflow/README.md`](workflow/README.md) |
 | `scripts/refit_models.py` | fits the models again from `data/positions/` and compares them with the published values |
 
+## Source data
+
+The data are derived from the public sources below. None of the sources is redistributed here. [`docs/data_sources.md`](docs/data_sources.md) gives the
+upstream sources and the terms.
+
+| Source | License |
+| --- | --- |
+| CHM v2, Meta and World Resources Institute (Brandt et al., 2026, https://doi.org/10.1038/s41597-026-07882-0) | CC BY 4.0 |
+| ESA WorldCover 10 m 2021 v200, annual Sentinel-2 composite (Zanaga et al., 2022, https://doi.org/10.5281/zenodo.7254221) | CC BY 4.0 |
+| Overture Maps Foundation, buildings and transportation, release 2026-11-18 | ODbL 1.0 |
+| Laser scanning: IGN LiDAR HD, AHN4, PNOA-LiDAR, Scottish Public Sector LiDAR, LINZ, USGS 3DEP, and Bavaria (DOM20, DGM1) | open licenses of the providers |
+| Tree inventories of 56 cities, listed with publisher and license in [`tables/`](tables/README.md) | as listed |
+
 ## Licenses
 
-Code: MIT License (`LICENSE`). Data: see [`DATA_LICENSE.md`](DATA_LICENSE.md). The source data are not redistributed and stay under the terms of
-their providers.
+Code: MIT License (`LICENSE`). Data: see [`DATA_LICENSE.md`](DATA_LICENSE.md). The source data stay under the terms of their providers.
 
 ## Funding
 

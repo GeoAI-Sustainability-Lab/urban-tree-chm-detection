@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "urbantreechm"
-version = "2.0.1"
+version = "2.1.0"
 description = "Co-registration and additive fusion that correct a global 1 m canopy height map at urban trees with public layers."
 readme = "README.md"
 requires-python = ">=3.10"
