@@ -12,7 +12,7 @@ STEPS = [('new_inventories.py', None, []), ('newcity.py', CITIES, []), ('als_win
          ('alts56c.py', None, []), ('design56d.py', None, []), ('learning56c.py', None, []), ('nested.py', None, []),                                                                                                 # variants
          ('coreg_free.py', CITIES, ['51']), ('coreg_free.py', CITIES, ['52']), ('free_disp.py', None, ['51']), ('free_disp.py', None, ['52']), ('free_feats.py', CITIES, ['51']), ('free_feats.py', CITIES, ['52']),   # windows of the regular grid
          ('free_eval.py', None, ['51']), ('free_eval.py', None, ['52']), ('variants.py', None, []),
-         ('canopy_windows.py', CHECKED, []), ('t2_feats.py', CHECKED, []), ('t2_eval.py', None, [])]                                                                                                                   # canopy extent
+         ('canopy_windows.py', CHECKED, []), ('t2_feats.py', CHECKED, []), ('t2_eval.py', None, []), ('canopy_distance.py', CHECKED, [])]                                                                                                                   # canopy extent
 def call(script, args): return subprocess.run([sys.executable, os.path.join('workflow', script), *args], capture_output=True, text=True, env={**os.environ, 'PYTHONPATH': 'workflow', 'OMP_NUM_THREADS': '1', 'OPENBLAS_NUM_THREADS': '1'})
 def step(i, n=3):
     """runs one step; returns the cities that failed"""

@@ -1,28 +1,53 @@
 # -*- coding: utf-8 -*-
-"""Variants of the method in 56 cities and transfer to the 31 further cities: detection, false positive rate, Youden index and AUC with the labels checked by laser scanning, median detection with the inventory labels, cities above the released map.
-Writes work/validation/variants.json (tables/variants.csv and tables/transfer.csv). usage: variants.py"""
-import sys, os, json, pickle, numpy as np, pandas as pd, warnings; warnings.filterwarnings('ignore')
+"""Rows of tables/variants.csv (variants of the method in 56 cities) and tables/transfer.csv (transfer to the 31 further cities): detection rate, false positive rate, Youden index, and AUC on the labels checked by laser scanning,
+median detection rate on the inventory labels, and number of cities above the released map. Reads the results of steps 11, 16, 17, 19, 26, and 27.
+Writes work/validation/variants.json (values and thresholds), variants.csv, and transfer.csv, and prints the rows that differ from tables/ at the printed digits. usage: variants.py"""
+import sys, os, json, csv, pickle, numpy as np, pandas as pd, warnings; warnings.filterwarnings('ignore')
 from design56c import *
-O51 = 'work/validation'
+O51 = 'work/validation'; GRID = np.linspace(.05, .97, 185)
 T = pd.read_pickle(f'{OUT}/table56c.pkl'); t = json.load(open(f'{OUT}/threshold56c.json'))['t']; cc = T.city.values; cities = np.unique(cc); C = alscities(T); P, E = labels(T); big = ((T.tree == 1) & (T.h >= 8)).values; bench = sorted(T.city[T.set == 'benchmark'].unique()); fur = [c for c in cities if c not in bench]; m0 = (T.m5raw >= 2).values
-def row(hit, score, cs):
-    A = [c for c in C if c in cs]; d = np.array([hit[P & (cc == c)].mean() for c in A]); e = np.array([hit[E & (cc == c)].mean() for c in A]); a = np.array([hit[big & (cc == c)].mean() for c in cs]); b = np.array([m0[big & (cc == c)].mean() for c in cs])
-    auc = np.mean([roc_auc_score(np.r_[np.ones((P & (cc == c)).sum()), np.zeros((E & (cc == c)).sum())], np.r_[score[P & (cc == c)], score[E & (cc == c)]]) for c in A]); o = dict(als=len(A), cities=len(cs), found=d.mean(), false=e.mean(), J=(d - e).mean(), auc=auc, median=np.median(a), better=int((a > b).sum()), lower=int((a < b).sum())); return {k: float(v) if isinstance(v, (float, np.floating)) else v for k, v in o.items()}
-F = {k: v.astype(float) for k, v in pd.read_pickle(f'{O51}/free_eval_51.pkl').items()}; J1 = json.load(open(f'{O51}/free_eval_51.json')); N = pickle.load(open(f'{O51}/nested.pkl', 'rb')); g = np.linspace(.05, .97, 185); out = {}
+IX = {c: np.flatnonzero(cc == c) for c in cities}; TREE, EMPTY, BIG = ({c: i[m[i]] for c, i in IX.items()} for m in (P, E, big))
+def row(hit, score, cs, threshold=None):
+    A = [c for c in C if c in cs]; d = np.array([hit[TREE[c]].mean() for c in A]); e = np.array([hit[EMPTY[c]].mean() for c in A]); a = np.array([hit[BIG[c]].mean() for c in cs]); b = np.array([m0[BIG[c]].mean() for c in cs])
+    auc = np.mean([roc_auc_score(np.r_[np.ones(len(TREE[c])), np.zeros(len(EMPTY[c]))], np.r_[score[TREE[c]], score[EMPTY[c]]]) for c in A])
+    return dict(threshold=threshold, als=len(A), cities=len(cs), found=float(d.mean()), false=float(e.mean()), J=float((d - e).mean()), auc=float(auc), median=float(np.median(a)), better=int((a > b).sum()), lower=int((a < b).sum()))
+def youden(s):
+    """mean Youden index of the cities with checked labels at every threshold of the grid, one row for each city"""
+    return np.array([[(s[TREE[c]] > u).mean() - (s[EMPTY[c]] > u).mean() for u in GRID] for c in C])
+def best(s): u = float(GRID[int(np.argmax(youden(s).mean(0)))]); return row(s > u, s, cities, u)
+def without_city(s):
+    """threshold of every further city from the cities with checked labels without it"""
+    J = youden(s); return {c: float(GRID[int(np.argmax(J[[i for i, x in enumerate(C) if x != c]].mean(0)))]) for c in fur}
+def at(s, th):
+    h = np.zeros(len(T), bool)
+    for c, u in th.items(): h[IX[c]] = s[IX[c]] > u
+    return h
+num = lambda x: np.asarray(x).astype(float)
+raw, reg, X = num(T.m5raw), num(T.m5), num(T.score); A = {k: num(v) for k, v in pd.read_pickle(f'{OUT}/alts56c.pkl').items()}; D = {k: num(v) for k, v in pd.read_pickle(f'{OUT}/design56d.pkl').items()}; F = {k: num(v) for k, v in pd.read_pickle(f'{O51}/free_eval_51.pkl').items()}; J1 = json.load(open(f'{O51}/free_eval_51.json')); N = pickle.load(open(f'{O51}/nested.pkl', 'rb'))
 grp = {c: i for i, x in enumerate(N['groups']) for c in x}; gi = np.array([grp[c] for c in cc]); ns = np.full(len(T), np.nan)
 for a_, k, *_ in N['pick']: q = gi == a_; ns[q] = N['outer'][k][q]
-out['variants'] = {'released 2 m': row(m0, T.m5raw.values.astype(float), cities), 'co-registered 2 m': row((T.m5 >= 2).values, T.m5.values.astype(float), cities), 'released 1 m': row((T.m5raw >= 1).values, T.m5raw.values.astype(float), cities), 'co-registered 1 m': row((T.m5 >= 1).values, T.m5.values.astype(float), cities), 'main': row((T.score > t).values, T.score.values, cities), 'nested': row(N['hit'], ns, cities), 'grid map': row(F['grid_m5'] >= 2, F['grid_m5'], cities), 'grid': row(F['grid'] > t, F['grid'], cities)}
-if os.path.exists(f'{O51}/free_eval_52.pkl'): F2 = {k: v.astype(float) for k, v in pd.read_pickle(f'{O51}/free_eval_52.pkl').items()}; out['variants']['grid 2 map'] = row(F2['grid_m5'] >= 2, F2['grid_m5'], cities); out['variants']['grid 2'] = row(F2['grid'] > t, F2['grid'], cities)
-def loot(s):
-    """hits with the threshold chosen on the ALS cities without the evaluated one"""
-    d, e = curve(T, s, g, C); h = np.zeros(len(T), bool)
-    for c in fur: k = [i for i, x in enumerate(C) if x != c]; h[cc == c] = s[cc == c] > float(g[int(np.argmax((d - e)[k].mean(0)))])
-    return h
-A = pd.read_pickle(f'{OUT}/alts56c.pkl'); r5 = A['released positions'].astype(float); X5 = T.score.values.astype(float); bm = T.m5.values.copy()
-for c in fur: bm[cc == c] = take(pd.read_pickle(f'{O51}/reg_bench/{c}.pkl'), T, c)['m5'].values
-r5 = np.asarray(r5); out['transfer'] = {'released map': row(m0, T.m5raw.values.astype(float), fur), 'co-registered map': row((T.m5 >= 2).values, T.m5.values.astype(float), fur), '25 released': row(F['25 released'] > J1['25 released']['t'], F['25 released'], fur), '55 released': row(loot(r5), r5, fur), '25 co-registered': row(F['25 co-registered'] > J1['25 co-registered']['t'], F['25 co-registered'], fur), '55 co-registered': row(loot(X5), X5, fur), 'all from 25, map': row(bm >= 2, bm.astype(float), fur), 'all from 25': row(F['25 all, grid'] > J1['25 all, grid']['t'], F['25 all, grid'], fur)}
-for k in ('25 released', '55 released', '25 co-registered', '55 co-registered'): assert abs(out['transfer'][k]['J'] - J1[k]['J']) < 1e-6 and abs(out['transfer'][k]['median'] - J1[k]['median']) < 1e-6, k
-assert abs(out['transfer']['all from 25']['J'] - J1['25 all, grid']['J']) < 1e-6 and abs(out['transfer']['all from 25, map']['J'] - J1['25 all, grid reg']['J']) < 1e-6
-json.dump(out, open(f'{O51}/variants.json', 'w'), indent=1)
-for s in out:
-    for k, v in out[s].items(): print(f"{s} {k:20s} found {100 * v['found']:.1f} false {100 * v['false']:.1f} J {100 * v['J']:.1f} AUC {v['auc']:.3f} median {100 * v['median']:.1f} better {v['better']} lower {v['lower']} of {v['cities']}")
+picks = [float(x[2]) for x in N['pick']] if len(N['pick'][0]) > 2 else None
+# ---- variants in 56 cities, each evaluated in cities left out of the training
+V = {'Released map, 2 m rule': row(m0, raw, cities, '2 m'), 'Co-registered map, 2 m rule': row(reg >= 2, reg, cities, '2 m'), 'Released map, 1 m rule': row(raw >= 1, raw, cities, '1 m'), 'Co-registered map, 1 m rule': row(reg >= 1, reg, cities, '1 m')}
+V['Additive, ten inputs (corrected map)'] = row(X > t, X, cities, t); V['Linear logistic regression'] = best(A['linear']); V['Gradient-boosted trees'] = best(A['boosted']); V['Additive, inputs at released positions'] = r_ = best(A['released positions']); V['Corrected map, threshold of the row above'] = row(X > r_['threshold'], X, cities, r_['threshold'])
+for k, n in (('CHM v2', 'CHM v2 only'), ('CHM v2 and buildings',) * 2, ('CHM v2 and NDVI',) * 2, ('NDVI', 'NDVI only'), ('NDVI and buildings',) * 2): V[k] = best(D[n])
+for k, n in (('m5', 'Largest height, 5 × 5 pixels'), ('m9', 'Largest height, 9 × 9 pixels'), ('c10', 'Canopy share, 10 m'), ('c30', 'Canopy share, 30 m'), ('p90', 'NDVI, 90th percentile'), ('p50', 'NDVI, median'), ('p10', 'NDVI, 10th percentile'), ('p50m', 'NDVI, median over 30 m'), ('b10', 'Building share, 12 m'), ('b30', 'Building share, 30 m')): V[n] = best(D[f'without {k}'])
+V['Nested cross-validation'] = row(N['hit'], ns, cities, picks); V['Windows from the regular grid, co-registered map'] = row(F['grid_m5'] >= 2, F['grid_m5'], cities, '2 m'); V['Windows from the regular grid, corrected map'] = row(F['grid'] > t, F['grid'], cities, t)
+# ---- transfer to the further cities; the models of 55 cities take their threshold without the evaluated city
+W = without_city(X); R = {'Released map': row(m0, raw, fur, '2 m'), 'Co-registered map': row(reg >= 2, reg, fur, '2 m')}
+def from25(k, *old): u = J1[k]['t']; o = row(F[k] > u, F[k], fur, u); assert all(abs(o[j] - J1[k][j]) < 1e-6 for j in ('J', 'median')), k; return o
+R['Fusion only, 25 training cities'] = from25('25 released'); w = without_city(A['released positions']); R['Fusion only, 55 training cities'] = row(at(A['released positions'], w), A['released positions'], fur, sorted(set(w.values()))); R['Corrected map, 25 training cities'] = from25('25 co-registered'); R['Corrected map, 55 training cities'] = row(at(X, W), X, fur, sorted(set(W.values()))); R['Corrected map, 25 training cities, threshold of the row above'] = row(at(F['25 co-registered'], W), F['25 co-registered'], fur, sorted(set(W.values())))
+bm = reg.copy()
+for c in fur: bm[IX[c]] = num(take(pd.read_pickle(f'{O51}/reg_bench/{c}.pkl'), T, c)['m5'])
+R['Co-registered map, parameters of 25 cities, regular grid'] = row(bm >= 2, bm, fur, '2 m'); R['Corrected map, parameters of 25 cities, regular grid'] = from25('25 all, grid')
+out = dict(variants=V, transfer=R)
+if os.path.exists(f'{O51}/free_eval_52.pkl'): F2 = {k: num(v) for k, v in pd.read_pickle(f'{O51}/free_eval_52.pkl').items()}; out['second_random_order'] = {'Windows from the regular grid, co-registered map': row(F2['grid_m5'] >= 2, F2['grid_m5'], cities, '2 m'), 'Windows from the regular grid, corrected map': row(F2['grid'] > t, F2['grid'], cities, t)}
+json.dump(out, open(f'{O51}/variants.json', 'w'), indent=1, ensure_ascii=False)
+printed = lambda v, first: [f"{100 * v['found']:.1f}", f"{100 * v['false']:.1f}", f"{100 * v['J']:.1f}", f"{v['auc']:.3f}", f"{100 * v['median']:.1f}", '' if first else str(v['better'])]
+for s, head in (('variants', 'Variant'), ('transfer', 'Product')):
+    L = [[k, *printed(v, k.startswith('Released map') and i == 0)] for i, (k, v) in enumerate(out[s].items())]
+    with open(f'{O51}/{s}.csv', 'w', encoding='utf-8', newline='') as fh: q = csv.writer(fh, lineterminator='\n'); q.writerow([head, 'Detection rate (%)', 'False positive rate (%)', 'Youden index', 'AUC', 'Median detection rate (%)', 'Cities improved']); q.writerows(L)
+    p = f'tables/{s}.csv'; old = {r[0]: r[1:] for r in csv.reader(open(p, encoding='utf-8')) if any(r[1:])} if os.path.exists(p) else {}; print(s, len(L), 'rows;', f'{len(set(old) - {head})} rows in tables/' if old else 'no tables/ to compare with')
+    if old: assert set(old) - {head} == {r[0] for r in L}, set(old) ^ {r[0] for r in L}
+    for r in L:
+        if old and old[r[0]] != r[1:]: print('  differs', r[0], '| tables/', *old[r[0]], '| this run', *r[1:])

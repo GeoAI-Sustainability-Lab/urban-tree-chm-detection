@@ -6,7 +6,7 @@ and `work/` (intermediate files):
 ```bash
 python -m pip install -r workflow/requirements.txt
 python workflow/run_all.py list          # steps
-python workflow/run_all.py 1 31 3        # steps 1 to 31, three cities at a time
+python workflow/run_all.py 1 32 3        # steps 1 to 32, three cities at a time
 ```
 
 Every step writes a log to `work/logs`. For new cities, use the package in [`../src/urbantreechm`](../src/urbantreechm). The models can also be fitted
@@ -14,16 +14,22 @@ again without the source data, from the positions in [`../data/positions`](../da
 
 ## Run from the start
 
-The steps were run in an empty folder for release 2.0.1. The inventories of the further cities (step 0) and the laser scanning windows (step 2) were the downloads
-made for the study, and windows of every provider were read again and agreed with them.
+The steps were run in an empty folder for release 2.0.1. The inventories of the further cities (step 0) and the laser scanning windows (step 2) were taken from the
+original downloads, and windows of every provider were read again and agreed with them. The scripts are the same in release 2.1.0, except that step 28 now calculates
+every row of `tables/variants.csv` and `tables/transfer.csv` and that step 32 is new. Both were run on the results of that run.
 
-- Positions, inputs, displacements, heights, and the threshold are equal to the published ones.
-- The solver of the logistic regression stops at a tolerance, so refitted probabilities differ by up to 0.007 at the sampled positions and 0.02 among all inventoried
-  trees. The Youden indices in `tables/variants.csv` and `tables/transfer.csv` agree within 0.2 percentage points.
-- Detection and false positive rates agree within 0.1 points, unless several thresholds are almost equally good and another one is selected. Both rates then move
-  together with the same Youden index, by about 2 points in the fusion without co-registration from 25 training cities and by up to 0.4 points in two other variants.
-- In the nested cross-validation, another of several equally good designs is selected in two of the eight groups of cities. The median detection rate changes by
-  0.4 points and the number of improved cities from 52 to 49.
+- Positions, inputs, displacements, heights, distances to canopy, and the threshold are equal to the published ones.
+- The solver of the logistic regression stops at a tolerance, so refitted probabilities of the corrected map differ by up to 0.007 at the sampled positions and 0.02
+  among all inventoried trees, and those of the variants by up to 0.02.
+- Of the 36 rows of `tables/variants.csv` and `tables/transfer.csv`, 28 agree at every printed digit, and all Youden indices agree within 0.2 percentage points.
+  `tables/repeated_run.csv` lists the other eight rows.
+- In four of these rows, several thresholds or designs are almost equally good and another one is selected: the nested cross-validation, the fusion without
+  co-registration from 25 training cities, the fusion of CHM v2 and NDVI, and the fusion without the canopy share in 30 m. Detection and false positive rate then move
+  together, by about 2 points in the fusion without co-registration and by up to 0.4 points in the others. In the other four rows, no value changes by more than 0.1.
+
+Step 28 prints the rows that differ from `tables/`, so a new run can be compared with the published values in the same way. `scripts/refit_models.py` works from
+the rounded inputs in `data/positions`. It gives the same threshold, rates within 0.02 percentage points of the published ones, and probabilities within 0.01 at all
+but 29 of the 306,750 positions (largest difference 0.027).
 
 ## Source data
 
@@ -79,10 +85,11 @@ table from such a file by `i0`. It stops when the city differs, or when a positi
 | 22, 23 | `free_disp.py` | displacement from the windows of the grid | `validation/disp_free_<seed>.pkl`, `validation/disp_bench_<seed>.pkl` |
 | 24, 25 | `free_feats.py` | inputs at these positions | `validation/reg_free/<city>_<seed>.pkl`, `validation/reg_bench/<city>.pkl` |
 | 26, 27 | `free_eval.py` | use without an inventory and transfer to other cities | `validation/free_eval_<seed>.pkl` |
-| 28 | `variants.py` | rows of `tables/variants.csv` and `tables/transfer.csv` | `validation/variants.json` |
+| 28 | `variants.py` | every row of `tables/variants.csv` and `tables/transfer.csv`, with the thresholds | `validation/variants.json`, `validation/variants.csv`, `validation/transfer.csv` |
 | 29 | `canopy_windows.py` | map, footprints, and laser scanning in the windows | `canopy/win_<city>.pkl` |
 | 30 | `t2_feats.py` | pixels of the windows for the canopy extent | `canopy/t2_<city>.pkl` |
 | 31 | `t2_eval.py` | canopy extent against laser scanning | `canopy/t2_result.json` |
+| 32 | `canopy_distance.py` | distance from the sampled positions to the nearest canopy | `canopy/distance_<city>.pkl` |
 
 `inventory.py`, `positions.py`, `fusionlib.py` (composites and map projection), `feat.py` (the ten inputs), `coreg_dev.py` (layers of the windows), and `model.py`
 (additive models) are modules that the steps share. `sources56.py` reads title, publisher, license, and date of the inventories.
